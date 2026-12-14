@@ -664,3 +664,71 @@
   </script>
 </body>
 </html>
+function payWithPi(amount, memo) {
+  if (!window.Pi) {
+    isVipUnlocked = true;
+    document.getElementById("vipBadge").innerText = "VIP مفعل ⭐";
+    renderGames(currentFilter);
+    showToast("تم فتح وضع VIP تجريبياً (في Pi Browser سيظهر الدفع الحقيقي).");
+    return;
+  }
+
+  Pi.createPayment(
+    {
+      amount: amount,
+      memo: memo,
+      metadata: { app: "PiStation_Hub", type: "VIP_Unlock" },
+    },
+    {
+      onReadyForServerApproval: async function (paymentId) {
+        showToast("جاري الموافقة على الدفع من السيرفر...");
+        try {
+          const res = await fetch("/api/approve", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ paymentId }),
+          });
+          const result = await res.json();
+          if (!res.ok) {
+            showToast("فشلت الموافقة على الدفع.");
+            console.error(result);
+          }
+        } catch (e) {
+          showToast("خطأ في الاتصال بالسيرفر أثناء الموافقة.");
+        }
+      },
+
+      onReadyForServerCompletion: async function (paymentId, txid) {
+        showToast("جاري إتمام تأكيد العملية...");
+        try {
+          const res = await fetch("/api/complete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ paymentId, txid }),
+          });
+          const result = await res.json();
+          if (res.ok) {
+            isVipUnlocked = true;
+            document.getElementById("vipBadge").innerText = "VIP مفعل ⭐";
+            renderGames(currentFilter);
+            showToast("تم الدفع وتأكيده بنجاح! تم فتح جميع الألعاب.");
+          } else {
+            showToast("وقع خطأ أثناء إتمام الدفع.");
+            console.error(result);
+          }
+        } catch (e) {
+          showToast("خطأ في الاتصال بالسيرفر أثناء الإتمام.");
+        }
+      },
+
+      onCancel: function (paymentId) {
+        showToast("تم إلغاء عملية الدفع.");
+      },
+
+      onError: function (error, payment) {
+        showToast("حدث خطأ أثناء الدفع.");
+        console.error(error, payment);
+      },
+    }
+  );
+}
