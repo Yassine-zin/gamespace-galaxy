@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GameSpace Galaxy — Pi Arcade</title>
+  <title>GameSpace Galaxy — 13-in-1 Pi Arcade</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -36,7 +36,7 @@
     }
 
     .app-shell {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
     }
 
@@ -105,7 +105,7 @@
       gap: 16px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -126,12 +126,12 @@
 
     .game-tabs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(130px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(110px, 1fr));
+      gap: 7px;
       margin-bottom: 12px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 640px) {
       .game-tabs {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -141,19 +141,22 @@
       background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 10px;
+      padding: 8px 8px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       transition: 0.2s;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
       background: linear-gradient(135deg, var(--primary), #5b21b6);
       color: #fff;
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .game-hud {
@@ -166,7 +169,7 @@
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 12px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .canvas-wrapper {
@@ -204,7 +207,7 @@
     .game-overlay p {
       color: var(--muted);
       font-size: 0.92rem;
-      max-width: 300px;
+      max-width: 310px;
     }
 
     .hidden {
@@ -225,13 +228,15 @@
     }
 
     .ctrl-btn {
-      width: 56px;
+      min-width: 56px;
       height: 44px;
+      padding: 0 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      font-size: 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -315,26 +320,29 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
     .challenge-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 12px;
     }
 
     .challenge-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
       gap: 8px;
     }
 
     .challenge-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -355,17 +363,19 @@
     .leaderboard-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 12px;
+      max-height: 250px;
+      overflow-y: auto;
     }
 
     .lb-row {
       display: flex;
       justify-content: space-between;
       background: var(--panel-2);
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .stats-mini-grid {
@@ -379,14 +389,14 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .stat-box strong {
       display: block;
       color: var(--text);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-top: 2px;
     }
 
@@ -420,7 +430,7 @@
         <span class="brand-badge">π</span>
         <div>
           <h1>GameSpace Galaxy</h1>
-          <p id="network-status">Pi Testnet • Ready</p>
+          <p id="network-status">Pi Testnet • 13 Arcade Games Ready</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -437,6 +447,15 @@
           <button class="tab-btn" data-game="builder">🏗️ Block Builder</button>
           <button class="tab-btn" data-game="tapper">⚡ Cosmic Tapper</button>
           <button class="tab-btn" data-game="dodge">🌌 Meteor Dodge</button>
+          <button class="tab-btn" data-game="warframe">🚀 Warframe Arena</button>
+          <button class="tab-btn" data-game="subway">🚇 Subway Runner</button>
+          <button class="tab-btn" data-game="tetris">🧱 Tetris Grid</button>
+          <button class="tab-btn" data-game="flappy">🐦 Flappy Orbit</button>
+          <button class="tab-btn" data-game="minesweeper">💣 Minesweeper</button>
+          <button class="tab-btn" data-game="tictactoe">⭕ Tic-Tac-Toe</button>
+          <button class="tab-btn" data-game="pong">🏓 Space Pong</button>
+          <button class="tab-btn" data-game="memory">🃏 Galaxy Memory</button>
+          <button class="tab-btn" data-game="shooter">🎯 Orbit Shooter</button>
         </div>
 
         <div class="game-hud">
@@ -457,7 +476,7 @@
         </div>
 
         <div id="touch-controls" class="touch-controls">
-          <button class="ctrl-btn" data-dir="UP">▲</button>
+          <button class="ctrl-btn" data-dir="UP">▲ / Action</button>
           <div class="touch-row">
             <button class="ctrl-btn" data-dir="LEFT">◀</button>
             <button class="ctrl-btn" data-dir="DOWN">▼</button>
@@ -480,7 +499,7 @@
         <section class="panel">
           <div class="panel-header-row">
             <h2>🎯 Arcade Challenges</h2>
-            <span id="challenges-counter" class="badge-soft">0/6 Done</span>
+            <span id="challenges-counter" class="badge-soft">0/11 Done</span>
           </div>
           <ul id="challenges-list" class="challenges-list"></ul>
         </section>
@@ -488,14 +507,14 @@
         <section class="panel">
           <div class="panel-header-row">
             <h2>🏆 Top Scores & Stats</h2>
-            <span class="badge-soft">Galaxy Rank</span>
+            <span class="badge-soft">13 Games</span>
           </div>
           <div id="leaderboard-list" class="leaderboard-list"></div>
           <div class="stats-mini-grid">
             <div class="stat-box">Rounds Played<strong id="stat-games">0</strong></div>
-            <div class="stat-box">Stars Collected<strong id="stat-stars">0</strong></div>
-            <div class="stat-box">Blocks Stacked<strong id="stat-blocks">0</strong></div>
-            <div class="stat-box">Orbs & Cores<strong id="stat-action">0</strong></div>
+            <div class="stat-box">Stars & Cores<strong id="stat-stars">0</strong></div>
+            <div class="stat-box">Lines, Blocks & Wins<strong id="stat-blocks">0</strong></div>
+            <div class="stat-box">Shots, Taps & Matches<strong id="stat-action">0</strong></div>
           </div>
         </section>
       </aside>
@@ -512,8 +531,42 @@
       boostDurationMs: 60000
     };
 
-    const DEFAULT_BEST = { snake: 0, builder: 0, tapper: 0, dodge: 0 };
-    const DEFAULT_STATS = { gamesPlayed: 0, starsCollected: 0, blocksPlaced: 0, tapsHit: 0, coresCollected: 0 };
+    const GAMES = [
+      "snake", "builder", "tapper", "dodge",
+      "warframe", "subway", "tetris", "flappy",
+      "minesweeper", "tictactoe", "pong", "memory",
+      "shooter"
+    ];
+
+    const GAME_LABELS = {
+      snake: "🐍 Snake Galaxy",
+      builder: "🏗️ Block Builder",
+      tapper: "⚡ Cosmic Tapper",
+      dodge: "🌌 Meteor Dodge",
+      warframe: "🚀 Warframe Arena",
+      subway: "🚇 Subway Runner",
+      tetris: "🧱 Tetris Grid",
+      flappy: "🐦 Flappy Orbit",
+      minesweeper: "💣 Minesweeper",
+      tictactoe: "⭕ Tic-Tac-Toe",
+      pong: "🏓 Space Pong",
+      memory: "🃏 Galaxy Memory",
+      shooter: "🎯 Orbit Shooter"
+    };
+
+    const DEFAULT_BEST = Object.fromEntries(GAMES.map((g) => [g, 0]));
+    const DEFAULT_STATS = {
+      gamesPlayed: 0,
+      starsCollected: 0,
+      blocksPlaced: 0,
+      tapsHit: 0,
+      coresCollected: 0,
+      enemiesDefeated: 0,
+      linesCleared: 0,
+      tttWins: 0,
+      memoryMatches: 0,
+      targetsShot: 0
+    };
 
     const state = {
       user: null,
@@ -521,23 +574,28 @@
       score: 0,
       level: 1,
       combo: 1,
-      totalPoints: Number(localStorage.getItem("gsg_points") || 0),
-      bestScores: { ...DEFAULT_BEST, ...JSON.parse(localStorage.getItem("gsg_best") || "{}") },
+      totalPoints: Number(localStorage.getItem("gsg_points_v4") || 0),
+      bestScores: { ...DEFAULT_BEST, ...JSON.parse(localStorage.getItem("gsg_best_v4") || "{}") },
       boostUntil: 0,
       paymentBusy: false,
-      stats: { ...DEFAULT_STATS, ...JSON.parse(localStorage.getItem("gsg_stats") || "{}") }
+      stats: { ...DEFAULT_STATS, ...JSON.parse(localStorage.getItem("gsg_stats_v4") || "{}") }
     };
 
     const CHALLENGES = [
-      { id: "play4", title: "Play 4 game rounds", desc: "Try any mini-game in the lobby", key: "gamesPlayed", target: 4, reward: 60 },
-      { id: "stars10", title: "Collect 10 stars in Snake", desc: "Guide the snake to golden stars", key: "starsCollected", target: 10, reward: 80 },
-      { id: "build8", title: "Stack 8 blocks in Builder", desc: "Align moving blocks on the tower", key: "blocksPlaced", target: 8, reward: 85 },
-      { id: "tap15", title: "Hit 15 glowing orbs", desc: "Fast reflexes in Cosmic Tapper", key: "tapsHit", target: 15, reward: 90 },
-      { id: "cores10", title: "Collect 10 energy cores", desc: "Dodge meteors & grab cyan cores", key: "coresCollected", target: 10, reward: 95 },
-      { id: "pts300", title: "Reach 300 total points", desc: "Build your overall arcade score", key: "totalPoints", target: 300, reward: 120 }
+      { id: "play5", title: "Play 5 game rounds", desc: "Explore multiple games in the lobby", key: "gamesPlayed", target: 5, reward: 60 },
+      { id: "stars10", title: "Collect 10 stars in Snake", desc: "Eat golden stars without crashing", key: "starsCollected", target: 10, reward: 75 },
+      { id: "build8", title: "Stack 8 blocks in Builder", desc: "Align moving layers accurately", key: "blocksPlaced", target: 8, reward: 80 },
+      { id: "tap15", title: "Hit 15 orbs in Tapper", desc: "Quick clicks before timer fades", key: "tapsHit", target: 15, reward: 85 },
+      { id: "cores10", title: "Grab 10 cores in Dodge", desc: "Collect cyan cores & dodge meteors", key: "coresCollected", target: 10, reward: 90 },
+      { id: "wf12", title: "Defeat 12 foes in Warframe", desc: "Shoot enemy drones in arena", key: "enemiesDefeated", target: 12, reward: 100 },
+      { id: "lines4", title: "Clear 4 lines in Tetris", desc: "Complete full horizontal rows", key: "linesCleared", target: 4, reward: 110 },
+      { id: "ttt3", title: "Win 3 Tic-Tac-Toe rounds", desc: "Beat the galaxy AI", key: "tttWins", target: 3, reward: 95 },
+      { id: "mem6", title: "Match 6 pairs in Memory", desc: "Flip & pair matching cards", key: "memoryMatches", target: 6, reward: 90 },
+      { id: "shoot12", title: "Hit 12 targets in Shooter", desc: "Blast orbiting drones before they drop", key: "targetsShot", target: 12, reward: 95 },
+      { id: "pts600", title: "Reach 600 total points", desc: "Accumulate points across games", key: "totalPoints", target: 600, reward: 160 }
     ];
 
-    const claimedChallenges = new Set(JSON.parse(localStorage.getItem("gsg_claimed") || "[]"));
+    const claimedChallenges = new Set(JSON.parse(localStorage.getItem("gsg_claimed_v4") || "[]"));
 
     const canvas = document.getElementById("game-canvas");
     const ctx = canvas.getContext("2d");
@@ -558,10 +616,10 @@
     const touchControlsEl = document.getElementById("touch-controls");
 
     function saveProgress() {
-      localStorage.setItem("gsg_points", String(state.totalPoints));
-      localStorage.setItem("gsg_best", JSON.stringify(state.bestScores));
-      localStorage.setItem("gsg_stats", JSON.stringify(state.stats));
-      localStorage.setItem("gsg_claimed", JSON.stringify([...claimedChallenges]));
+      localStorage.setItem("gsg_points_v4", String(state.totalPoints));
+      localStorage.setItem("gsg_best_v4", JSON.stringify(state.bestScores));
+      localStorage.setItem("gsg_stats_v4", JSON.stringify(state.stats));
+      localStorage.setItem("gsg_claimed_v4", JSON.stringify([...claimedChallenges]));
     }
 
     function setPaymentLog(message, type = "") {
@@ -604,9 +662,9 @@
       totalPointsEl.textContent = state.totalPoints;
 
       document.getElementById("stat-games").textContent = state.stats.gamesPlayed || 0;
-      document.getElementById("stat-stars").textContent = state.stats.starsCollected || 0;
-      document.getElementById("stat-blocks").textContent = state.stats.blocksPlaced || 0;
-      document.getElementById("stat-action").textContent = (state.stats.tapsHit || 0) + (state.stats.coresCollected || 0);
+      document.getElementById("stat-stars").textContent = (state.stats.starsCollected || 0) + (state.stats.coresCollected || 0);
+      document.getElementById("stat-blocks").textContent = (state.stats.blocksPlaced || 0) + (state.stats.linesCleared || 0) + (state.stats.tttWins || 0);
+      document.getElementById("stat-action").textContent = (state.stats.tapsHit || 0) + (state.stats.enemiesDefeated || 0) + (state.stats.memoryMatches || 0) + (state.stats.targetsShot || 0);
 
       updateBoostUI();
       renderChallenges();
@@ -618,7 +676,7 @@
       const gained = basePoints * state.combo * boostMult;
       state.score += gained;
       state.totalPoints += gained;
-      state.level = Math.max(1, Math.floor(state.score / 80) + 1);
+      state.level = Math.max(1, Math.floor(state.score / 90) + 1);
       if (state.score > (state.bestScores[state.activeGame] || 0)) {
         state.bestScores[state.activeGame] = state.score;
       }
@@ -664,12 +722,9 @@
 
     function renderLeaderboard() {
       const list = document.getElementById("leaderboard-list");
-      const entries = [
-        { name: "🐍 Snake Galaxy", score: state.bestScores.snake || 0 },
-        { name: "🏗️ Block Builder", score: state.bestScores.builder || 0 },
-        { name: "⚡ Cosmic Tapper", score: state.bestScores.tapper || 0 },
-        { name: "🌌 Meteor Dodge", score: state.bestScores.dodge || 0 }
-      ].sort((a, b) => b.score - a.score);
+      const entries = GAMES
+        .map((g) => ({ name: GAME_LABELS[g], score: state.bestScores[g] || 0 }))
+        .sort((a, b) => b.score - a.score);
 
       list.innerHTML = entries
         .map((e, i) => `<div class="lb-row"><span>#${i + 1} ${e.name}</span><strong>${e.score}</strong></div>`)
@@ -678,7 +733,7 @@
 
     function initPiSDK() {
       if (!window.Pi) {
-        networkStatusEl.textContent = "Browser Mode • Open inside Pi Browser for Pi SDK";
+        networkStatusEl.textContent = "Browser Mode • 13 Games Ready";
         return;
       }
       try {
@@ -762,9 +817,7 @@
               updateBoostUI();
               setPaymentLog("Payment completed! 2x Score Boost active for 60s.", "ok");
             },
-            onCancel: (paymentId) => {
-              setPaymentLog(`Payment cancelled (${paymentId}).`, "warn");
-            },
+            onCancel: (paymentId) => setPaymentLog(`Payment cancelled (${paymentId}).`, "warn"),
             onError: (error, payment) => {
               const msg = payment ? `Payment error (${payment.identifier || "id"}): ` : "Payment error: ";
               setPaymentLog(msg + (error?.message || "Approval expired or failed."), "err");
@@ -781,19 +834,16 @@
     }
 
     // ==========================================
-    // ARCADE ENGINE (4 GAMES)
+    // 13 ARCADE GAMES ENGINE
     // ==========================================
     let loopId = null;
     let lastFrameTime = 0;
+    const keysHeld = { left: false, right: false, up: false, down: false };
 
     // 1. Snake Galaxy
     const GRID = 21;
     const TILE = canvas.width / GRID;
-    let snake = [];
-    let snakeDir = { x: 1, y: 0 };
-    let nextSnakeDir = { x: 1, y: 0 };
-    let starPos = { x: 10, y: 10 };
-    let snakeMoveTimer = 0;
+    let snake = [], snakeDir = { x: 1, y: 0 }, nextSnakeDir = { x: 1, y: 0 }, starPos = { x: 10, y: 10 }, snakeMoveTimer = 0;
 
     function initSnake() {
       snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
@@ -802,64 +852,33 @@
       snakeMoveTimer = 0;
       spawnStar();
     }
-
     function spawnStar() {
-      let candidate;
-      do {
-        candidate = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
-      } while (snake.some((s) => s.x === candidate.x && s.y === candidate.y));
-      starPos = candidate;
+      let c;
+      do { c = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) }; }
+      while (snake.some((s) => s.x === c.x && s.y === c.y));
+      starPos = c;
     }
-
     function stepSnake(dt) {
       const interval = Math.max(70, 160 - (state.level - 1) * 12);
       snakeMoveTimer += dt;
       if (snakeMoveTimer < interval) return;
       snakeMoveTimer = 0;
-
       snakeDir = nextSnakeDir;
       const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
-      if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID) {
-        endGame("Crashed into border!");
-        return;
-      }
-      if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
-        endGame("Snake hit itself!");
-        return;
-      }
+      if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID) return endGame("Crashed into border!");
+      if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) return endGame("Snake hit itself!");
       snake.unshift(head);
       if (head.x === starPos.x && head.y === starPos.y) {
         state.combo = Math.min(5, state.combo + 1);
         addScore(15);
         recordStat("starsCollected", 1);
         spawnStar();
-      } else {
-        snake.pop();
-      }
+      } else snake.pop();
     }
-
     function drawSnake() {
-      ctx.fillStyle = "#0b0716";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(255,255,255,0.03)";
-      ctx.lineWidth = 1;
-      for (let i = 1; i < GRID; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * TILE, 0);
-        ctx.lineTo(i * TILE, canvas.height);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, i * TILE);
-        ctx.lineTo(canvas.width, i * TILE);
-        ctx.stroke();
-      }
-
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#f59e0b";
-      ctx.beginPath();
-      ctx.arc(starPos.x * TILE + TILE / 2, starPos.y * TILE + TILE / 2, TILE * 0.38, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.arc(starPos.x * TILE + TILE / 2, starPos.y * TILE + TILE / 2, TILE * 0.38, 0, Math.PI * 2); ctx.fill();
       snake.forEach((seg, idx) => {
         ctx.fillStyle = idx === 0 ? "#c4b5fd" : "#7c3aed";
         ctx.fillRect(seg.x * TILE + 1, seg.y * TILE + 1, TILE - 2, TILE - 2);
@@ -867,217 +886,602 @@
     }
 
     // 2. Block Builder
-    let blocks = [];
-    let movingBlock = null;
-    let builderSpeed = 145;
-
+    let blocks = [], movingBlock = null, builderSpeed = 145;
     function initBuilder() {
       blocks = [{ x: 110, y: 370, w: 200, h: 24, color: "#7c3aed" }];
       builderSpeed = 145;
       spawnMovingBlock();
     }
-
     function spawnMovingBlock() {
       const top = blocks[blocks.length - 1];
       let y = top.y - 26;
-      if (y < 50) {
-        blocks.forEach((b) => (b.y += 52));
-        y = top.y + 26;
-      }
-      movingBlock = {
-        x: 20,
-        y,
-        w: top.w,
-        h: 24,
-        dir: 1,
-        color: `hsl(${(blocks.length * 36) % 360}, 78%, 60%)`
-      };
+      if (y < 50) { blocks.forEach((b) => (b.y += 52)); y = top.y + 26; }
+      movingBlock = { x: 20, y, w: top.w, h: 24, dir: 1, color: `hsl(${(blocks.length * 36) % 360}, 78%, 60%)` };
     }
-
     function dropBuilderBlock() {
       if (state.activeGame !== "builder" || !movingBlock || !overlayEl.classList.contains("hidden")) return;
       const prev = blocks[blocks.length - 1];
-      const overlapLeft = Math.max(prev.x, movingBlock.x);
-      const overlapRight = Math.min(prev.x + prev.w, movingBlock.x + movingBlock.w);
-      const overlapWidth = overlapRight - overlapLeft;
-      if (overlapWidth <= 6) {
-        endGame("Missed the tower!");
-        return;
-      }
-      blocks.push({ x: overlapLeft, y: movingBlock.y, w: overlapWidth, h: movingBlock.h, color: movingBlock.color });
+      const w = Math.min(prev.x + prev.w, movingBlock.x + movingBlock.w) - Math.max(prev.x, movingBlock.x);
+      if (w <= 6) return endGame("Missed the tower!");
+      blocks.push({ x: Math.max(prev.x, movingBlock.x), y: movingBlock.y, w, h: movingBlock.h, color: movingBlock.color });
       builderSpeed = Math.min(350, builderSpeed + 12);
       state.combo = Math.min(5, state.combo + 1);
       addScore(20);
       recordStat("blocksPlaced", 1);
       spawnMovingBlock();
     }
-
     function stepBuilder(dt) {
       if (!movingBlock) return;
       movingBlock.x += movingBlock.dir * builderSpeed * (dt / 1000);
-      if (movingBlock.x <= 15) {
-        movingBlock.x = 15;
-        movingBlock.dir = 1;
-      } else if (movingBlock.x + movingBlock.w >= canvas.width - 15) {
-        movingBlock.x = canvas.width - 15 - movingBlock.w;
-        movingBlock.dir = -1;
-      }
+      if (movingBlock.x <= 15) { movingBlock.x = 15; movingBlock.dir = 1; }
+      else if (movingBlock.x + movingBlock.w >= canvas.width - 15) { movingBlock.x = canvas.width - 15 - movingBlock.w; movingBlock.dir = -1; }
     }
-
     function drawBuilder() {
-      ctx.fillStyle = "#0b0716";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      for (const b of blocks) {
-        ctx.fillStyle = b.color;
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-      }
-      if (movingBlock) {
-        ctx.fillStyle = movingBlock.color;
-        ctx.fillRect(movingBlock.x, movingBlock.y, movingBlock.w, movingBlock.h);
-      }
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      for (const b of blocks) { ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y, b.w, b.h); }
+      if (movingBlock) { ctx.fillStyle = movingBlock.color; ctx.fillRect(movingBlock.x, movingBlock.y, movingBlock.w, movingBlock.h); }
     }
 
     // 3. Cosmic Tapper
     let targetOrb = { x: 210, y: 210, r: 28, life: 1600, maxLife: 1600 };
-
     function spawnOrb() {
       const life = Math.max(750, 1650 - state.level * 90);
-      targetOrb = {
-        x: 55 + Math.random() * (canvas.width - 110),
-        y: 55 + Math.random() * (canvas.height - 110),
-        r: Math.max(18, 30 - state.level * 1.5),
-        life,
-        maxLife: life
-      };
+      targetOrb = { x: 55 + Math.random() * (canvas.width - 110), y: 55 + Math.random() * (canvas.height - 110), r: Math.max(18, 30 - state.level * 1.5), life, maxLife: life };
     }
-
-    function initTapper() {
-      spawnOrb();
-    }
-
-    function stepTapper(dt) {
-      targetOrb.life -= dt;
-      if (targetOrb.life <= 0) endGame("Target orb faded!");
-    }
-
+    function initTapper() { spawnOrb(); }
+    function stepTapper(dt) { targetOrb.life -= dt; if (targetOrb.life <= 0) endGame("Target orb faded!"); }
     function drawTapper() {
-      ctx.fillStyle = "#0b0716";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
       const ratio = Math.max(0, targetOrb.life / targetOrb.maxLife);
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r + 8 * ratio + 2, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r + 8 * ratio + 2, 0, Math.PI * 2); ctx.stroke();
     }
 
     // 4. Meteor Dodge
-    let ship = { x: 210, y: 372, r: 15 };
-    let meteors = [];
-    let energyCore = { x: 210, y: 120, r: 11 };
-    let meteorSpawnTimer = 0;
-
+    let ship = { x: 210, y: 372, r: 15 }, meteors = [], energyCore = { x: 210, y: 80, r: 11 }, meteorSpawnTimer = 0;
     function initDodge() {
       ship = { x: canvas.width / 2, y: canvas.height - 46, r: 15 };
-      meteors = [];
-      energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: 80, r: 11 };
-      meteorSpawnTimer = 0;
+      meteors = []; energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: 80, r: 11 }; meteorSpawnTimer = 0;
     }
-
     function stepDodge(dt) {
-      const moveSpeed = 230;
-      if (dodgeKeys.left) ship.x -= moveSpeed * (dt / 1000);
-      if (dodgeKeys.right) ship.x += moveSpeed * (dt / 1000);
+      if (keysHeld.left) ship.x -= 230 * (dt / 1000);
+      if (keysHeld.right) ship.x += 230 * (dt / 1000);
       ship.x = Math.max(22, Math.min(canvas.width - 22, ship.x));
-
       meteorSpawnTimer += dt;
-      const spawnEvery = Math.max(380, 920 - state.level * 55);
-      if (meteorSpawnTimer >= spawnEvery) {
+      if (meteorSpawnTimer >= Math.max(380, 920 - state.level * 55)) {
         meteorSpawnTimer = 0;
-        meteors.push({
-          x: 24 + Math.random() * (canvas.width - 48),
-          y: -16,
-          r: 13 + Math.random() * 8,
-          vy: 135 + state.level * 18 + Math.random() * 45
-        });
+        meteors.push({ x: 24 + Math.random() * (canvas.width - 48), y: -16, r: 13 + Math.random() * 8, vy: 135 + state.level * 18 + Math.random() * 45 });
       }
-
       for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
-        m.y += m.vy * (dt / 1000);
-        if (Math.hypot(m.x - ship.x, m.y - ship.y) < m.r + ship.r - 2) {
-          endGame("Hit by a space meteor!");
-          return;
-        }
-        if (m.y > canvas.height + 30) {
-          meteors.splice(i, 1);
-        }
+        const m = meteors[i]; m.y += m.vy * (dt / 1000);
+        if (Math.hypot(m.x - ship.x, m.y - ship.y) < m.r + ship.r - 2) return endGame("Hit by a space meteor!");
+        if (m.y > canvas.height + 30) meteors.splice(i, 1);
       }
-
       energyCore.y += 95 * (dt / 1000);
       if (Math.hypot(energyCore.x - ship.x, energyCore.y - ship.y) < energyCore.r + ship.r + 4) {
-        state.combo = Math.min(5, state.combo + 1);
-        addScore(15);
-        recordStat("coresCollected", 1);
+        state.combo = Math.min(5, state.combo + 1); addScore(15); recordStat("coresCollected", 1);
         energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: -15, r: 11 };
-      } else if (energyCore.y > canvas.height + 20) {
-        energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: -15, r: 11 };
+      } else if (energyCore.y > canvas.height + 20) energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: -15, r: 11 };
+    }
+    function drawDodge() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(energyCore.x, energyCore.y, energyCore.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ef4444"; for (const m of meteors) { ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = "#a78bfa"; ctx.beginPath(); ctx.moveTo(ship.x, ship.y - ship.r); ctx.lineTo(ship.x - ship.r, ship.y + ship.r); ctx.lineTo(ship.x + ship.r, ship.y + ship.r); ctx.closePath(); ctx.fill();
+    }
+
+    // 5. Warframe Arena
+    let wfPlayer = { x: 210, y: 210, r: 14 }, wfBullets = [], wfEnemies = [], wfSpawnTimer = 0, wfShotCooldown = 0;
+    function initWarframe() {
+      wfPlayer = { x: 210, y: 210, r: 14 }; wfBullets = []; wfEnemies = []; wfSpawnTimer = 0; wfShotCooldown = 0;
+    }
+    function shootWarframe(targetX, targetY) {
+      if (state.activeGame !== "warframe" || wfShotCooldown > 0) return;
+      const angle = Math.atan2((targetY ?? 0) - wfPlayer.y, (targetX ?? wfPlayer.x) - wfPlayer.x);
+      wfBullets.push({ x: wfPlayer.x, y: wfPlayer.y, vx: Math.cos(angle) * 380, vy: Math.sin(angle) * 380 });
+      wfShotCooldown = 180;
+    }
+    function stepWarframe(dt) {
+      wfShotCooldown = Math.max(0, wfShotCooldown - dt);
+      const spd = 210;
+      if (keysHeld.left) wfPlayer.x -= spd * (dt / 1000);
+      if (keysHeld.right) wfPlayer.x += spd * (dt / 1000);
+      if (keysHeld.up) wfPlayer.y -= spd * (dt / 1000);
+      if (keysHeld.down) wfPlayer.y += spd * (dt / 1000);
+      wfPlayer.x = Math.max(18, Math.min(canvas.width - 18, wfPlayer.x));
+      wfPlayer.y = Math.max(18, Math.min(canvas.height - 18, wfPlayer.y));
+
+      wfSpawnTimer += dt;
+      if (wfSpawnTimer >= Math.max(550, 1250 - state.level * 70)) {
+        wfSpawnTimer = 0;
+        const side = Math.floor(Math.random() * 4);
+        let ex = 0, ey = 0;
+        if (side === 0) { ex = Math.random() * canvas.width; ey = -14; }
+        if (side === 1) { ex = Math.random() * canvas.width; ey = canvas.height + 14; }
+        if (side === 2) { ex = -14; ey = Math.random() * canvas.height; }
+        if (side === 3) { ex = canvas.width + 14; ey = Math.random() * canvas.height; }
+        wfEnemies.push({ x: ex, y: ey, r: 13, spd: 85 + state.level * 12 });
+      }
+
+      for (let i = wfBullets.length - 1; i >= 0; i--) {
+        const b = wfBullets[i]; b.x += b.vx * (dt / 1000); b.y += b.vy * (dt / 1000);
+        if (b.x < -20 || b.x > canvas.width + 20 || b.y < -20 || b.y > canvas.height + 20) { wfBullets.splice(i, 1); continue; }
+        for (let j = wfEnemies.length - 1; j >= 0; j--) {
+          if (Math.hypot(b.x - wfEnemies[j].x, b.y - wfEnemies[j].y) < wfEnemies[j].r + 6) {
+            wfEnemies.splice(j, 1); wfBullets.splice(i, 1);
+            state.combo = Math.min(5, state.combo + 1);
+            addScore(15); recordStat("enemiesDefeated", 1); break;
+          }
+        }
+      }
+
+      for (const e of wfEnemies) {
+        const ang = Math.atan2(wfPlayer.y - e.y, wfPlayer.x - e.x);
+        e.x += Math.cos(ang) * e.spd * (dt / 1000);
+        e.y += Math.sin(ang) * e.spd * (dt / 1000);
+        if (Math.hypot(e.x - wfPlayer.x, e.y - wfPlayer.y) < e.r + wfPlayer.r - 2) return endGame("Warframe hull breached!");
+      }
+    }
+    function drawWarframe() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#38bdf8";
+      for (const b of wfBullets) { ctx.beginPath(); ctx.arc(b.x, b.y, 4, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = "#f43f5e";
+      for (const e of wfEnemies) { ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = "#a78bfa"; ctx.beginPath(); ctx.arc(wfPlayer.x, wfPlayer.y, wfPlayer.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 6. Subway Runner
+    const LANES = [90, 210, 330];
+    let subLane = 1, subObstacles = [], subCoins = [], subSpawnTimer = 0;
+    function initSubway() { subLane = 1; subObstacles = []; subCoins = []; subSpawnTimer = 0; }
+    function stepSubway(dt) {
+      subSpawnTimer += dt;
+      const spd = 200 + state.level * 22;
+      if (subSpawnTimer >= Math.max(480, 950 - state.level * 45)) {
+        subSpawnTimer = 0;
+        const lane = Math.floor(Math.random() * 3);
+        subObstacles.push({ lane, y: -24, w: 46, h: 28 });
+        const coinLane = (lane + 1 + Math.floor(Math.random() * 2)) % 3;
+        subCoins.push({ lane: coinLane, y: -60, r: 9 });
+      }
+      for (let i = subObstacles.length - 1; i >= 0; i--) {
+        const o = subObstacles[i]; o.y += spd * (dt / 1000);
+        if (o.lane === subLane && o.y + o.h > 340 && o.y < 385) return endGame("Hit subway barrier!");
+        if (o.y > canvas.height + 30) { subObstacles.splice(i, 1); addScore(5); }
+      }
+      for (let i = subCoins.length - 1; i >= 0; i--) {
+        const c = subCoins[i]; c.y += spd * (dt / 1000);
+        if (c.lane === subLane && Math.abs(c.y - 362) < 24) {
+          subCoins.splice(i, 1); state.combo = Math.min(5, state.combo + 1); addScore(12); recordStat("starsCollected", 1); continue;
+        }
+        if (c.y > canvas.height + 20) subCoins.splice(i, 1);
+      }
+    }
+    function drawSubway() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 2;
+      [150, 270].forEach((x) => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); });
+      ctx.fillStyle = "#f59e0b";
+      for (const c of subCoins) { ctx.beginPath(); ctx.arc(LANES[c.lane], c.y, c.r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = "#ef4444";
+      for (const o of subObstacles) { ctx.fillRect(LANES[o.lane] - o.w / 2, o.y, o.w, o.h); }
+      ctx.fillStyle = "#10b981"; ctx.fillRect(LANES[subLane] - 20, 344, 40, 36);
+    }
+
+    // 7. Tetris Grid
+    const T_COLS = 10, T_ROWS = 14, T_CELL = 28, T_OX = 70, T_OY = 14;
+    const TETROMINOS = [
+      [[1, 1, 1, 1]],
+      [[1, 1], [1, 1]],
+      [[0, 1, 0], [1, 1, 1]],
+      [[1, 0, 0], [1, 1, 1]],
+      [[0, 0, 1], [1, 1, 1]]
+    ];
+    let tBoard = [], tPiece = null, tDropTimer = 0;
+    function initTetris() {
+      tBoard = Array.from({ length: T_ROWS }, () => Array(T_COLS).fill(0));
+      tDropTimer = 0;
+      spawnTetrisPiece();
+    }
+    function spawnTetrisPiece() {
+      const shape = TETROMINOS[Math.floor(Math.random() * TETROMINOS.length)].map((r) => [...r]);
+      tPiece = { shape, x: Math.floor(T_COLS / 2) - Math.floor(shape[0].length / 2), y: 0, color: "#7c3aed" };
+      if (!canMoveTetris(tPiece.x, tPiece.y, tPiece.shape)) endGame("Tower reached the top!");
+    }
+    function canMoveTetris(nx, ny, shape) {
+      for (let r = 0; r < shape.length; r++) {
+        for (let c = 0; c < shape[r].length; c++) {
+          if (!shape[r][c]) continue;
+          const bx = nx + c, by = ny + r;
+          if (bx < 0 || bx >= T_COLS || by >= T_ROWS) return false;
+          if (by >= 0 && tBoard[by][bx]) return false;
+        }
+      }
+      return true;
+    }
+    function rotateTetris() {
+      if (!tPiece) return;
+      const rot = tPiece.shape[0].map((_, i) => tPiece.shape.map((row) => row[i]).reverse());
+      if (canMoveTetris(tPiece.x, tPiece.y, rot)) tPiece.shape = rot;
+    }
+    function lockTetrisPiece() {
+      for (let r = 0; r < tPiece.shape.length; r++) {
+        for (let c = 0; c < tPiece.shape[r].length; c++) {
+          if (tPiece.shape[r][c] && tPiece.y + r >= 0) tBoard[tPiece.y + r][tPiece.x + c] = 1;
+        }
+      }
+      let cleared = 0;
+      for (let r = T_ROWS - 1; r >= 0; r--) {
+        if (tBoard[r].every((v) => v === 1)) {
+          tBoard.splice(r, 1); tBoard.unshift(Array(T_COLS).fill(0)); cleared++; r++;
+        }
+      }
+      if (cleared > 0) {
+        state.combo = Math.min(5, state.combo + cleared);
+        addScore(40 * cleared); recordStat("linesCleared", cleared);
+      }
+      spawnTetrisPiece();
+    }
+    function stepTetris(dt) {
+      if (!tPiece) return;
+      tDropTimer += dt;
+      const interval = Math.max(220, 650 - (state.level - 1) * 45);
+      if (tDropTimer >= interval) {
+        tDropTimer = 0;
+        if (canMoveTetris(tPiece.x, tPiece.y + 1, tPiece.shape)) tPiece.y++;
+        else lockTetrisPiece();
+      }
+    }
+    function drawTetris() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.strokeRect(T_OX, T_OY, T_COLS * T_CELL, T_ROWS * T_CELL);
+      for (let r = 0; r < T_ROWS; r++) {
+        for (let c = 0; c < T_COLS; c++) {
+          if (tBoard[r][c]) {
+            ctx.fillStyle = "#38bdf8";
+            ctx.fillRect(T_OX + c * T_CELL + 1, T_OY + r * T_CELL + 1, T_CELL - 2, T_CELL - 2);
+          }
+        }
+      }
+      if (tPiece) {
+        ctx.fillStyle = "#a78bfa";
+        for (let r = 0; r < tPiece.shape.length; r++) {
+          for (let c = 0; c < tPiece.shape[r].length; c++) {
+            if (tPiece.shape[r][c]) ctx.fillRect(T_OX + (tPiece.x + c) * T_CELL + 1, T_OY + (tPiece.y + r) * T_CELL + 1, T_CELL - 2, T_CELL - 2);
+          }
+        }
       }
     }
 
-    function drawDodge() {
-      ctx.fillStyle = "#0b0716";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // 8. Flappy Orbit
+    let flappyY = 200, flappyVy = 0, flappyPipes = [], flappySpawn = 0;
+    function initFlappy() { flappyY = 200; flappyVy = 0; flappyPipes = []; flappySpawn = 0; }
+    function flapOrbit() { if (state.activeGame === "flappy" && overlayEl.classList.contains("hidden")) flappyVy = -260; }
+    function stepFlappy(dt) {
+      flappyVy += 680 * (dt / 1000);
+      flappyY += flappyVy * (dt / 1000);
+      if (flappyY < 14 || flappyY > canvas.height - 14) return endGame("Lost orbital altitude!");
+      flappySpawn += dt;
+      if (flappySpawn >= 1350) {
+        flappySpawn = 0;
+        const gapTop = 65 + Math.random() * 210;
+        flappyPipes.push({ x: canvas.width + 10, gapTop, gapH: 112, scored: false });
+      }
+      for (let i = flappyPipes.length - 1; i >= 0; i--) {
+        const p = flappyPipes[i]; p.x -= (155 + state.level * 10) * (dt / 1000);
+        if (p.x < 105 && p.x + 42 > 75 && (flappyY - 12 < p.gapTop || flappyY + 12 > p.gapTop + p.gapH)) {
+          return endGame("Collided with gate!");
+        }
+        if (!p.scored && p.x + 42 < 90) { p.scored = true; addScore(10); }
+        if (p.x < -60) flappyPipes.splice(i, 1);
+      }
+    }
+    function drawFlappy() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#7c3aed";
+      for (const p of flappyPipes) {
+        ctx.fillRect(p.x, 0, 42, p.gapTop);
+        ctx.fillRect(p.x, p.gapTop + p.gapH, 42, canvas.height - (p.gapTop + p.gapH));
+      }
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(90, flappyY, 12, 0, Math.PI * 2); ctx.fill();
+    }
 
-      // Energy Core
-      ctx.fillStyle = "#22d3ee";
-      ctx.beginPath();
-      ctx.arc(energyCore.x, energyCore.y, energyCore.r, 0, Math.PI * 2);
-      ctx.fill();
+    // 9. Minesweeper
+    const M_SIZE = 7, M_CELL = 54, M_OX = 21, M_OY = 21;
+    let mGrid = [], mRevealed = [], mMines = 7;
+    function initMinesweeper() {
+      mGrid = Array.from({ length: M_SIZE }, () => Array(M_SIZE).fill(0));
+      mRevealed = Array.from({ length: M_SIZE }, () => Array(M_SIZE).fill(false));
+      let placed = 0;
+      while (placed < mMines) {
+        const r = Math.floor(Math.random() * M_SIZE), c = Math.floor(Math.random() * M_SIZE);
+        if (mGrid[r][c] !== -1) { mGrid[r][c] = -1; placed++; }
+      }
+      for (let r = 0; r < M_SIZE; r++) {
+        for (let c = 0; c < M_SIZE; c++) {
+          if (mGrid[r][c] === -1) continue;
+          let cnt = 0;
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < M_SIZE && nc >= 0 && nc < M_SIZE && mGrid[nr][nc] === -1) cnt++;
+          }
+          mGrid[r][c] = cnt;
+        }
+      }
+      drawMinesweeper();
+    }
+    function revealMineCell(r, c) {
+      if (r < 0 || r >= M_SIZE || c < 0 || c >= M_SIZE || mRevealed[r][c]) return;
+      mRevealed[r][c] = true;
+      if (mGrid[r][c] === -1) { drawMinesweeper(); endGame("Triggered a space mine!"); return; }
+      addScore(8);
+      if (mGrid[r][c] === 0) {
+        for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) revealMineCell(r + dr, c + dc);
+      }
+      const safeTotal = M_SIZE * M_SIZE - mMines;
+      const revCount = mRevealed.flat().filter(Boolean).length;
+      if (revCount >= safeTotal) { addScore(50); endGame("Sector cleared safely!"); }
+      drawMinesweeper();
+    }
+    function drawMinesweeper() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "bold 18px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (let r = 0; r < M_SIZE; r++) {
+        for (let c = 0; c < M_SIZE; c++) {
+          const x = M_OX + c * M_CELL, y = M_OY + r * M_CELL;
+          ctx.fillStyle = mRevealed[r][c] ? "#20193d" : "#7c3aed";
+          ctx.fillRect(x + 2, y + 2, M_CELL - 4, M_CELL - 4);
+          if (mRevealed[r][c]) {
+            const val = mGrid[r][c];
+            ctx.fillStyle = val === -1 ? "#ef4444" : "#f5f3ff";
+            ctx.fillText(val === -1 ? "💣" : (val > 0 ? String(val) : ""), x + M_CELL / 2, y + M_CELL / 2);
+          }
+        }
+      }
+    }
 
-      // Meteors
-      ctx.fillStyle = "#ef4444";
-      for (const m of meteors) {
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fill();
+    // 10. Tic-Tac-Toe
+    let tttBoard = Array(9).fill(""), tttLocked = false;
+    function initTicTacToe() { tttBoard = Array(9).fill(""); tttLocked = false; drawTicTacToe(); }
+    function checkTTTWin(b, p) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      return wins.some(([a,b1,c]) => b[a] === p && b[b1] === p && b[c] === p);
+    }
+    function playTicTacToe(idx) {
+      if (tttLocked || tttBoard[idx]) return;
+      tttBoard[idx] = "X"; drawTicTacToe();
+      if (checkTTTWin(tttBoard, "X")) {
+        tttLocked = true; recordStat("tttWins", 1); addScore(35); endGame("You won Tic-Tac-Toe!"); return;
+      }
+      if (tttBoard.every(Boolean)) { tttLocked = true; endGame("Draw round!"); return; }
+      const empty = tttBoard.map((v, i) => (v ? -1 : i)).filter((i) => i !== -1);
+      const aiIdx = empty[Math.floor(Math.random() * empty.length)];
+      tttBoard[aiIdx] = "O"; drawTicTacToe();
+      if (checkTTTWin(tttBoard, "O")) { tttLocked = true; endGame("Galaxy AI won!"); return; }
+      if (tttBoard.every(Boolean)) { tttLocked = true; endGame("Draw round!"); }
+    }
+    function drawTicTacToe() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const cell = canvas.width / 3;
+      ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 3;
+      for (let i = 1; i < 3; i++) {
+        ctx.beginPath(); ctx.moveTo(i * cell, 20); ctx.lineTo(i * cell, canvas.height - 20); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(20, i * cell); ctx.lineTo(canvas.width - 20, i * cell); ctx.stroke();
+      }
+      ctx.font = "bold 54px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      tttBoard.forEach((v, idx) => {
+        if (!v) return;
+        const r = Math.floor(idx / 3), c = idx % 3;
+        ctx.fillStyle = v === "X" ? "#38bdf8" : "#f59e0b";
+        ctx.fillText(v, c * cell + cell / 2, r * cell + cell / 2);
+      });
+    }
+
+    // 11. Space Pong
+    let pongPaddleY = 175, pongAiY = 175, pongBall = { x: 210, y: 210, vx: 190, vy: 140, r: 9 };
+    function initPong() { pongPaddleY = 175; pongAiY = 175; pongBall = { x: 210, y: 210, vx: 195, vy: 145, r: 9 }; }
+    function stepPong(dt) {
+      if (keysHeld.up) pongPaddleY -= 250 * (dt / 1000);
+      if (keysHeld.down) pongPaddleY += 250 * (dt / 1000);
+      pongPaddleY = Math.max(10, Math.min(canvas.height - 80, pongPaddleY));
+
+      const aiCenter = pongAiY + 35;
+      if (aiCenter < pongBall.y - 8) pongAiY += 175 * (dt / 1000);
+      else if (aiCenter > pongBall.y + 8) pongAiY -= 175 * (dt / 1000);
+      pongAiY = Math.max(10, Math.min(canvas.height - 80, pongAiY));
+
+      pongBall.x += pongBall.vx * (dt / 1000);
+      pongBall.y += pongBall.vy * (dt / 1000);
+      if (pongBall.y < 10 || pongBall.y > canvas.height - 10) pongBall.vy *= -1;
+
+      if (pongBall.x - pongBall.r < 34 && pongBall.y > pongPaddleY && pongBall.y < pongPaddleY + 70) {
+        pongBall.vx = Math.abs(pongBall.vx) * 1.05; addScore(10);
+      }
+      if (pongBall.x + pongBall.r > canvas.width - 34 && pongBall.y > pongAiY && pongBall.y < pongAiY + 70) {
+        pongBall.vx = -Math.abs(pongBall.vx) * 1.04;
+      }
+      if (pongBall.x < -10) return endGame("AI scored past your shield!");
+      if (pongBall.x > canvas.width + 10) { addScore(25); pongBall = { x: 210, y: 210, vx: -200, vy: 145, r: 9 }; }
+    }
+    function drawPong() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#38bdf8"; ctx.fillRect(22, pongPaddleY, 12, 70);
+      ctx.fillStyle = "#f43f5e"; ctx.fillRect(canvas.width - 34, pongAiY, 12, 70);
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(pongBall.x, pongBall.y, pongBall.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 12. Galaxy Memory
+    const MEM_ICONS = ["π", "🚀", "🌟", "🛸", "🪐", "⚡", "💎", "🔥"];
+    let memCards = [], memFlipped = [], memLocked = false;
+    function initMemory() {
+      const deck = [...MEM_ICONS, ...MEM_ICONS].sort(() => Math.random() - 0.5);
+      memCards = deck.map((icon, i) => ({ id: i, icon, open: false, matched: false }));
+      memFlipped = []; memLocked = false;
+      drawMemory();
+    }
+    function flipMemoryCard(idx) {
+      if (memLocked || !memCards[idx] || memCards[idx].open || memCards[idx].matched) return;
+      memCards[idx].open = true; memFlipped.push(idx); drawMemory();
+      if (memFlipped.length === 2) {
+        memLocked = true;
+        const [a, b] = memFlipped;
+        if (memCards[a].icon === memCards[b].icon) {
+          memCards[a].matched = memCards[b].matched = true;
+          memFlipped = []; memLocked = false;
+          recordStat("memoryMatches", 1); addScore(20);
+          if (memCards.every((c) => c.matched)) endGame("All galaxy pairs matched!");
+          drawMemory();
+        } else {
+          setTimeout(() => {
+            memCards[a].open = memCards[b].open = false;
+            memFlipped = []; memLocked = false; drawMemory();
+          }, 550);
+        }
+      }
+    }
+    function drawMemory() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const pad = 16, gap = 10, cols = 4, w = (canvas.width - pad * 2 - gap * (cols - 1)) / cols, h = w;
+      ctx.font = "bold 28px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      memCards.forEach((card, i) => {
+        const r = Math.floor(i / cols), c = i % cols;
+        const x = pad + c * (w + gap), y = pad + r * (h + gap);
+        ctx.fillStyle = card.matched ? "#10b981" : (card.open ? "#281f4d" : "#7c3aed");
+        ctx.fillRect(x, y, w, h);
+        if (card.open || card.matched) {
+          ctx.fillStyle = "#fff"; ctx.fillText(card.icon, x + w / 2, y + h / 2);
+        }
+      });
+    }
+
+    // 13. Orbit Shooter
+    let shShipX = 210, shShots = [], shDrones = [], shSpawnTimer = 0, shFireTimer = 0;
+    function initShooter() {
+      shShipX = canvas.width / 2; shShots = []; shDrones = []; shSpawnTimer = 0; shFireTimer = 0;
+    }
+    function fireOrbitShot() {
+      if (state.activeGame !== "shooter" || shFireTimer > 0) return;
+      shShots.push({ x: shShipX, y: canvas.height - 52 });
+      shFireTimer = 220;
+    }
+    function stepShooter(dt) {
+      shFireTimer = Math.max(0, shFireTimer - dt);
+      const moveSpd = 240;
+      if (keysHeld.left) shShipX -= moveSpd * (dt / 1000);
+      if (keysHeld.right) shShipX += moveSpd * (dt / 1000);
+      shShipX = Math.max(24, Math.min(canvas.width - 24, shShipX));
+
+      shSpawnTimer += dt;
+      if (shSpawnTimer >= Math.max(520, 1150 - state.level * 60)) {
+        shSpawnTimer = 0;
+        shDrones.push({ x: 30 + Math.random() * (canvas.width - 60), y: -16, r: 14, vy: 62 + state.level * 10 });
       }
 
-      // Ship
+      for (let i = shShots.length - 1; i >= 0; i--) {
+        shShots[i].y -= 360 * (dt / 1000);
+        if (shShots[i].y < -15) shShots.splice(i, 1);
+      }
+
+      for (let i = shDrones.length - 1; i >= 0; i--) {
+        const d = shDrones[i];
+        d.y += d.vy * (dt / 1000);
+        let hit = false;
+        for (let j = shShots.length - 1; j >= 0; j--) {
+          if (Math.hypot(d.x - shShots[j].x, d.y - shShots[j].y) < d.r + 6) {
+            shShots.splice(j, 1); shDrones.splice(i, 1); hit = true;
+            state.combo = Math.min(5, state.combo + 1);
+            addScore(12); recordStat("targetsShot", 1); break;
+          }
+        }
+        if (hit) continue;
+        if (d.y + d.r >= canvas.height - 32) return endGame("Orbit drone breached defense line!");
+      }
+    }
+    function drawShooter() {
+      ctx.fillStyle = "#0b0716"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f59e0b";
+      for (const s of shShots) { ctx.fillRect(s.x - 2, s.y - 8, 4, 12); }
+      ctx.fillStyle = "#38bdf8";
+      for (const d of shDrones) { ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = "#a78bfa";
       ctx.beginPath();
-      ctx.moveTo(ship.x, ship.y - ship.r);
-      ctx.lineTo(ship.x - ship.r, ship.y + ship.r);
-      ctx.lineTo(ship.x + ship.r, ship.y + ship.r);
+      ctx.moveTo(shShipX, canvas.height - 46);
+      ctx.lineTo(shShipX - 16, canvas.height - 22);
+      ctx.lineTo(shShipX + 16, canvas.height - 22);
       ctx.closePath();
       ctx.fill();
     }
 
-    const dodgeKeys = { left: false, right: false };
-
+    // ==========================================
+    // SHARED CONTROLS & LOOP
+    // ==========================================
     function handleCanvasTap(clientX, clientY) {
       if (!overlayEl.classList.contains("hidden")) return;
       const rect = canvas.getBoundingClientRect();
       const px = (clientX - rect.left) * (canvas.width / rect.width);
       const py = (clientY - rect.top) * (canvas.height / rect.height);
 
-      if (state.activeGame === "builder") {
-        dropBuilderBlock();
-      } else if (state.activeGame === "tapper") {
+      if (state.activeGame === "builder") dropBuilderBlock();
+      else if (state.activeGame === "tapper") {
         if (Math.hypot(px - targetOrb.x, py - targetOrb.y) <= targetOrb.r + 12) {
-          state.combo = Math.min(5, state.combo + 1);
-          addScore(10);
-          recordStat("tapsHit", 1);
-          spawnOrb();
+          state.combo = Math.min(5, state.combo + 1); addScore(10); recordStat("tapsHit", 1); spawnOrb();
         }
+      } else if (state.activeGame === "dodge") ship.x = Math.max(22, Math.min(canvas.width - 22, px));
+      else if (state.activeGame === "warframe") shootWarframe(px, py);
+      else if (state.activeGame === "subway") subLane = px < canvas.width / 3 ? 0 : (px < (canvas.width * 2) / 3 ? 1 : 2);
+      else if (state.activeGame === "tetris") rotateTetris();
+      else if (state.activeGame === "flappy") flapOrbit();
+      else if (state.activeGame === "minesweeper") {
+        const c = Math.floor((px - M_OX) / M_CELL), r = Math.floor((py - M_OY) / M_CELL);
+        revealMineCell(r, c);
+      } else if (state.activeGame === "tictactoe") {
+        const cell = canvas.width / 3;
+        const c = Math.floor(px / cell), r = Math.floor(py / cell);
+        if (r >= 0 && r < 3 && c >= 0 && c < 3) playTicTacToe(r * 3 + c);
+      } else if (state.activeGame === "pong") pongPaddleY = Math.max(10, Math.min(canvas.height - 80, py - 35));
+      else if (state.activeGame === "memory") {
+        const pad = 16, gap = 10, cols = 4, w = (canvas.width - pad * 2 - gap * (cols - 1)) / cols;
+        const c = Math.floor((px - pad) / (w + gap)), r = Math.floor((py - pad) / (w + gap));
+        if (r >= 0 && r < 4 && c >= 0 && c < 4) flipMemoryCard(r * 4 + c);
+      } else if (state.activeGame === "shooter") {
+        shShipX = Math.max(24, Math.min(canvas.width - 24, px));
+        fireOrbitShot();
+      }
+    }
+
+    function setDirection(dir) {
+      if (state.activeGame === "snake") {
+        if (dir === "UP" && snakeDir.y !== 1) nextSnakeDir = { x: 0, y: -1 };
+        if (dir === "DOWN" && snakeDir.y !== -1) nextSnakeDir = { x: 0, y: 1 };
+        if (dir === "LEFT" && snakeDir.x !== 1) nextSnakeDir = { x: -1, y: 0 };
+        if (dir === "RIGHT" && snakeDir.x !== -1) nextSnakeDir = { x: 1, y: 0 };
+      } else if (state.activeGame === "builder") {
+        dropBuilderBlock();
       } else if (state.activeGame === "dodge") {
-        ship.x = Math.max(22, Math.min(canvas.width - 22, px));
+        if (dir === "LEFT") ship.x = Math.max(22, ship.x - 28);
+        if (dir === "RIGHT") ship.x = Math.min(canvas.width - 22, ship.x + 28);
+      } else if (state.activeGame === "warframe") {
+        if (dir === "LEFT") wfPlayer.x = Math.max(18, wfPlayer.x - 24);
+        if (dir === "RIGHT") wfPlayer.x = Math.min(canvas.width - 18, wfPlayer.x + 24);
+        if (dir === "UP") shootWarframe(wfPlayer.x, 0);
+        if (dir === "DOWN") shootWarframe(wfPlayer.x, canvas.height);
+      } else if (state.activeGame === "subway") {
+        if (dir === "LEFT") subLane = Math.max(0, subLane - 1);
+        if (dir === "RIGHT") subLane = Math.min(2, subLane + 1);
+      } else if (state.activeGame === "tetris") {
+        if (dir === "LEFT" && tPiece && canMoveTetris(tPiece.x - 1, tPiece.y, tPiece.shape)) tPiece.x--;
+        if (dir === "RIGHT" && tPiece && canMoveTetris(tPiece.x + 1, tPiece.y, tPiece.shape)) tPiece.x++;
+        if (dir === "UP" || dir === "DOWN") rotateTetris();
+      } else if (state.activeGame === "flappy") {
+        flapOrbit();
+      } else if (state.activeGame === "pong") {
+        if (dir === "UP") pongPaddleY = Math.max(10, pongPaddleY - 26);
+        if (dir === "DOWN") pongPaddleY = Math.min(canvas.height - 80, pongPaddleY + 26);
+      } else if (state.activeGame === "shooter") {
+        if (dir === "LEFT") shShipX = Math.max(24, shShipX - 28);
+        if (dir === "RIGHT") shShipX = Math.min(canvas.width - 24, shShipX + 28);
+        if (dir === "UP" || dir === "DOWN") fireOrbitShot();
       }
     }
 
@@ -1093,6 +1497,7 @@
 
     function startGame() {
       cancelAnimationFrame(loopId);
+      loopId = null;
       overlayEl.classList.add("hidden");
       state.score = 0;
       state.level = 1;
@@ -1100,49 +1505,40 @@
       recordStat("gamesPlayed", 1);
       updateHUD();
 
-      if (state.activeGame === "snake") initSnake();
-      if (state.activeGame === "builder") initBuilder();
-      if (state.activeGame === "tapper") initTapper();
-      if (state.activeGame === "dodge") initDodge();
+      const g = state.activeGame;
+      if (g === "snake") initSnake();
+      else if (g === "builder") initBuilder();
+      else if (g === "tapper") initTapper();
+      else if (g === "dodge") initDodge();
+      else if (g === "warframe") initWarframe();
+      else if (g === "subway") initSubway();
+      else if (g === "tetris") initTetris();
+      else if (g === "flappy") initFlappy();
+      else if (g === "minesweeper") { initMinesweeper(); return; }
+      else if (g === "tictactoe") { initTicTacToe(); return; }
+      else if (g === "pong") initPong();
+      else if (g === "memory") { initMemory(); return; }
+      else if (g === "shooter") initShooter();
 
       lastFrameTime = performance.now();
       function frame(now) {
         const dt = Math.min(50, now - lastFrameTime);
         lastFrameTime = now;
 
-        if (state.activeGame === "snake") {
-          stepSnake(dt);
-          drawSnake();
-        } else if (state.activeGame === "builder") {
-          stepBuilder(dt);
-          drawBuilder();
-        } else if (state.activeGame === "tapper") {
-          stepTapper(dt);
-          drawTapper();
-        } else if (state.activeGame === "dodge") {
-          stepDodge(dt);
-          drawDodge();
-        }
+        if (g === "snake") { stepSnake(dt); drawSnake(); }
+        else if (g === "builder") { stepBuilder(dt); drawBuilder(); }
+        else if (g === "tapper") { stepTapper(dt); drawTapper(); }
+        else if (g === "dodge") { stepDodge(dt); drawDodge(); }
+        else if (g === "warframe") { stepWarframe(dt); drawWarframe(); }
+        else if (g === "subway") { stepSubway(dt); drawSubway(); }
+        else if (g === "tetris") { stepTetris(dt); drawTetris(); }
+        else if (g === "flappy") { stepFlappy(dt); drawFlappy(); }
+        else if (g === "pong") { stepPong(dt); drawPong(); }
+        else if (g === "shooter") { stepShooter(dt); drawShooter(); }
 
-        if (overlayEl.classList.contains("hidden")) {
-          loopId = requestAnimationFrame(frame);
-        }
+        if (overlayEl.classList.contains("hidden")) loopId = requestAnimationFrame(frame);
       }
       loopId = requestAnimationFrame(frame);
-    }
-
-    function setDirection(dir) {
-      if (state.activeGame === "snake") {
-        if (dir === "UP" && snakeDir.y !== 1) nextSnakeDir = { x: 0, y: -1 };
-        if (dir === "DOWN" && snakeDir.y !== -1) nextSnakeDir = { x: 0, y: 1 };
-        if (dir === "LEFT" && snakeDir.x !== 1) nextSnakeDir = { x: -1, y: 0 };
-        if (dir === "RIGHT" && snakeDir.x !== -1) nextSnakeDir = { x: 1, y: 0 };
-      } else if (state.activeGame === "builder") {
-        dropBuilderBlock();
-      } else if (state.activeGame === "dodge") {
-        if (dir === "LEFT") ship.x = Math.max(22, ship.x - 28);
-        if (dir === "RIGHT") ship.x = Math.min(canvas.width - 22, ship.x + 28);
-      }
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -1150,7 +1546,8 @@
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.activeGame = btn.dataset.game;
-        touchControlsEl.classList.toggle("hidden", state.activeGame === "tapper");
+        const hideTouch = ["tapper", "minesweeper", "tictactoe", "memory"].includes(state.activeGame);
+        touchControlsEl.classList.toggle("hidden", hideTouch);
         startGame();
       });
     });
@@ -1160,25 +1557,25 @@
     });
 
     window.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
-        e.preventDefault();
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+      if (e.code === "ArrowUp" || e.code === "KeyW") { keysHeld.up = true; setDirection("UP"); }
+      if (e.code === "ArrowDown" || e.code === "KeyS") { keysHeld.down = true; setDirection("DOWN"); }
+      if (e.code === "ArrowLeft" || e.code === "KeyA") { keysHeld.left = true; setDirection("LEFT"); }
+      if (e.code === "ArrowRight" || e.code === "KeyD") { keysHeld.right = true; setDirection("RIGHT"); }
+      if (e.code === "Space") {
+        if (state.activeGame === "builder") dropBuilderBlock();
+        else if (state.activeGame === "flappy") flapOrbit();
+        else if (state.activeGame === "warframe") shootWarframe(wfPlayer.x, 0);
+        else if (state.activeGame === "tetris") rotateTetris();
+        else if (state.activeGame === "shooter") fireOrbitShot();
       }
-      if (e.code === "ArrowUp" || e.code === "KeyW") setDirection("UP");
-      if (e.code === "ArrowDown" || e.code === "KeyS") setDirection("DOWN");
-      if (e.code === "ArrowLeft" || e.code === "KeyA") {
-        dodgeKeys.left = true;
-        setDirection("LEFT");
-      }
-      if (e.code === "ArrowRight" || e.code === "KeyD") {
-        dodgeKeys.right = true;
-        setDirection("RIGHT");
-      }
-      if (e.code === "Space") dropBuilderBlock();
     });
 
     window.addEventListener("keyup", (e) => {
-      if (e.code === "ArrowLeft" || e.code === "KeyA") dodgeKeys.left = false;
-      if (e.code === "ArrowRight" || e.code === "KeyD") dodgeKeys.right = false;
+      if (e.code === "ArrowUp" || e.code === "KeyW") keysHeld.up = false;
+      if (e.code === "ArrowDown" || e.code === "KeyS") keysHeld.down = false;
+      if (e.code === "ArrowLeft" || e.code === "KeyA") keysHeld.left = false;
+      if (e.code === "ArrowRight" || e.code === "KeyD") keysHeld.right = false;
     });
 
     canvas.addEventListener("pointerdown", (e) => handleCanvasTap(e.clientX, e.clientY));
@@ -1188,10 +1585,10 @@
     buyBoostBtnEl.addEventListener("click", startBoostPayment);
 
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
-      localStorage.removeItem("gsg_points");
-      localStorage.removeItem("gsg_best");
-      localStorage.removeItem("gsg_stats");
-      localStorage.removeItem("gsg_claimed");
+      localStorage.removeItem("gsg_points_v4");
+      localStorage.removeItem("gsg_best_v4");
+      localStorage.removeItem("gsg_stats_v4");
+      localStorage.removeItem("gsg_claimed_v4");
       state.totalPoints = 0;
       state.bestScores = { ...DEFAULT_BEST };
       state.stats = { ...DEFAULT_STATS };
