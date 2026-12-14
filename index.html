@@ -10,12 +10,14 @@
       --bg: #0c0918;
       --panel: #16112b;
       --panel-2: #20193d;
+      --panel-3: #281f4d;
       --text: #f5f3ff;
       --muted: #b7b0d6;
       --primary: #7c3aed;
       --primary-hover: #6d28d9;
       --accent: #f59e0b;
       --accent-hover: #d97706;
+      --success: #10b981;
       --border: rgba(255, 255, 255, 0.12);
     }
 
@@ -27,14 +29,14 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1d133b 0%, var(--bg) 68%);
+      background: radial-gradient(circle at top, #1f1442 0%, var(--bg) 68%);
       color: var(--text);
       min-height: 100vh;
       padding: 14px;
     }
 
     .app-shell {
-      max-width: 1060px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -58,8 +60,8 @@
     }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: grid;
@@ -71,7 +73,7 @@
     }
 
     .brand h1 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       line-height: 1.2;
     }
 
@@ -83,6 +85,7 @@
 
     .topbar-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
@@ -102,7 +105,7 @@
       gap: 16px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .main-grid {
         grid-template-columns: 1fr;
       }
@@ -122,29 +125,35 @@
     }
 
     .game-tabs {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(130px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
 
+    @media (min-width: 600px) {
+      .game-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     .tab-btn {
-      flex: 1;
-      min-width: 115px;
       background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 12px;
+      padding: 9px 10px;
       border-radius: 10px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.86rem;
       transition: 0.2s;
+      text-align: center;
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), #5b21b6);
       color: #fff;
-      border-color: transparent;
+      border-color: rgba(255, 255, 255, 0.2);
     }
 
     .game-hud {
@@ -157,7 +166,7 @@
       padding: 10px 14px;
       border-radius: 12px;
       margin-bottom: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .canvas-wrapper {
@@ -192,6 +201,12 @@
       padding: 20px;
     }
 
+    .game-overlay p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 300px;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -210,7 +225,7 @@
     }
 
     .ctrl-btn {
-      width: 54px;
+      width: 56px;
       height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -276,9 +291,24 @@
     .payment-log.warn { color: #fcd34d; }
     .payment-log.err { color: #fca5a5; }
 
+    .panel-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .panel h2 {
       font-size: 1rem;
-      margin-bottom: 12px;
+    }
+
+    .badge-soft {
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--panel-3);
+      color: var(--muted);
     }
 
     .challenges-list {
@@ -298,9 +328,15 @@
     .challenge-top {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 6px;
       gap: 8px;
+    }
+
+    .challenge-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .progress-bar {
@@ -320,6 +356,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 12px;
     }
 
     .lb-row {
@@ -329,6 +366,28 @@
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 0.88rem;
+    }
+
+    .stats-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-top: 2px;
     }
 
     .btn {
@@ -366,6 +425,7 @@
       </div>
       <div class="topbar-actions">
         <span class="points-pill">★ <strong id="total-points">0</strong> PTS</span>
+        <button id="reset-progress-btn" class="btn btn-secondary btn-sm">Reset Local</button>
         <button id="auth-btn" class="btn btn-primary btn-sm">Connect Pi</button>
       </div>
     </header>
@@ -376,12 +436,14 @@
           <button class="tab-btn active" data-game="snake">🐍 Snake Galaxy</button>
           <button class="tab-btn" data-game="builder">🏗️ Block Builder</button>
           <button class="tab-btn" data-game="tapper">⚡ Cosmic Tapper</button>
+          <button class="tab-btn" data-game="dodge">🌌 Meteor Dodge</button>
         </div>
 
         <div class="game-hud">
           <div>Score: <strong id="current-score">0</strong></div>
           <div>Best: <strong id="best-score">0</strong></div>
           <div>Level: <strong id="current-level">1</strong></div>
+          <div>Combo: <strong id="current-combo">x1</strong></div>
           <button id="restart-game-btn" class="btn btn-secondary btn-sm">Restart</button>
         </div>
 
@@ -416,13 +478,25 @@
 
       <aside class="side-column">
         <section class="panel">
-          <h2>🎯 Daily Challenges</h2>
+          <div class="panel-header-row">
+            <h2>🎯 Arcade Challenges</h2>
+            <span id="challenges-counter" class="badge-soft">0/6 Done</span>
+          </div>
           <ul id="challenges-list" class="challenges-list"></ul>
         </section>
 
         <section class="panel">
-          <h2>🏆 Top Scores</h2>
+          <div class="panel-header-row">
+            <h2>🏆 Top Scores & Stats</h2>
+            <span class="badge-soft">Galaxy Rank</span>
+          </div>
           <div id="leaderboard-list" class="leaderboard-list"></div>
+          <div class="stats-mini-grid">
+            <div class="stat-box">Rounds Played<strong id="stat-games">0</strong></div>
+            <div class="stat-box">Stars Collected<strong id="stat-stars">0</strong></div>
+            <div class="stat-box">Blocks Stacked<strong id="stat-blocks">0</strong></div>
+            <div class="stat-box">Orbs & Cores<strong id="stat-action">0</strong></div>
+          </div>
         </section>
       </aside>
     </main>
@@ -438,23 +512,29 @@
       boostDurationMs: 60000
     };
 
+    const DEFAULT_BEST = { snake: 0, builder: 0, tapper: 0, dodge: 0 };
+    const DEFAULT_STATS = { gamesPlayed: 0, starsCollected: 0, blocksPlaced: 0, tapsHit: 0, coresCollected: 0 };
+
     const state = {
       user: null,
       activeGame: "snake",
       score: 0,
       level: 1,
+      combo: 1,
       totalPoints: Number(localStorage.getItem("gsg_points") || 0),
-      bestScores: JSON.parse(localStorage.getItem("gsg_best") || '{"snake":0,"builder":0,"tapper":0}'),
+      bestScores: { ...DEFAULT_BEST, ...JSON.parse(localStorage.getItem("gsg_best") || "{}") },
       boostUntil: 0,
       paymentBusy: false,
-      stats: JSON.parse(localStorage.getItem("gsg_stats") || '{"gamesPlayed":0,"starsCollected":0,"blocksPlaced":0,"tapsHit":0}')
+      stats: { ...DEFAULT_STATS, ...JSON.parse(localStorage.getItem("gsg_stats") || "{}") }
     };
 
     const CHALLENGES = [
-      { id: "play3", title: "Play 3 game rounds", key: "gamesPlayed", target: 3, reward: 50 },
-      { id: "stars10", title: "Collect 10 stars in Snake", key: "starsCollected", target: 10, reward: 75 },
-      { id: "build8", title: "Stack 8 blocks in Builder", key: "blocksPlaced", target: 8, reward: 80 },
-      { id: "tap15", title: "Hit 15 targets in Tapper", key: "tapsHit", target: 15, reward: 90 }
+      { id: "play4", title: "Play 4 game rounds", desc: "Try any mini-game in the lobby", key: "gamesPlayed", target: 4, reward: 60 },
+      { id: "stars10", title: "Collect 10 stars in Snake", desc: "Guide the snake to golden stars", key: "starsCollected", target: 10, reward: 80 },
+      { id: "build8", title: "Stack 8 blocks in Builder", desc: "Align moving blocks on the tower", key: "blocksPlaced", target: 8, reward: 85 },
+      { id: "tap15", title: "Hit 15 glowing orbs", desc: "Fast reflexes in Cosmic Tapper", key: "tapsHit", target: 15, reward: 90 },
+      { id: "cores10", title: "Collect 10 energy cores", desc: "Dodge meteors & grab cyan cores", key: "coresCollected", target: 10, reward: 95 },
+      { id: "pts300", title: "Reach 300 total points", desc: "Build your overall arcade score", key: "totalPoints", target: 300, reward: 120 }
     ];
 
     const claimedChallenges = new Set(JSON.parse(localStorage.getItem("gsg_claimed") || "[]"));
@@ -464,6 +544,7 @@
     const currentScoreEl = document.getElementById("current-score");
     const bestScoreEl = document.getElementById("best-score");
     const currentLevelEl = document.getElementById("current-level");
+    const currentComboEl = document.getElementById("current-combo");
     const totalPointsEl = document.getElementById("total-points");
     const overlayEl = document.getElementById("game-overlay");
     const overlayTitleEl = document.getElementById("overlay-title");
@@ -505,48 +586,67 @@
 
     setInterval(updateBoostUI, 1000);
 
+    function evaluateChallenges() {
+      for (const ch of CHALLENGES) {
+        const currentVal = ch.key === "totalPoints" ? state.totalPoints : (state.stats[ch.key] || 0);
+        if (!claimedChallenges.has(ch.id) && currentVal >= ch.target) {
+          claimedChallenges.add(ch.id);
+          state.totalPoints += ch.reward;
+        }
+      }
+    }
+
     function updateHUD() {
       currentScoreEl.textContent = state.score;
       bestScoreEl.textContent = state.bestScores[state.activeGame] || 0;
       currentLevelEl.textContent = state.level;
+      currentComboEl.textContent = `x${state.combo}`;
       totalPointsEl.textContent = state.totalPoints;
+
+      document.getElementById("stat-games").textContent = state.stats.gamesPlayed || 0;
+      document.getElementById("stat-stars").textContent = state.stats.starsCollected || 0;
+      document.getElementById("stat-blocks").textContent = state.stats.blocksPlaced || 0;
+      document.getElementById("stat-action").textContent = (state.stats.tapsHit || 0) + (state.stats.coresCollected || 0);
+
       updateBoostUI();
       renderChallenges();
       renderLeaderboard();
     }
 
     function addScore(basePoints) {
-      const gained = basePoints * (hasActiveBoost() ? 2 : 1);
+      const boostMult = hasActiveBoost() ? 2 : 1;
+      const gained = basePoints * state.combo * boostMult;
       state.score += gained;
       state.totalPoints += gained;
       state.level = Math.max(1, Math.floor(state.score / 80) + 1);
       if (state.score > (state.bestScores[state.activeGame] || 0)) {
         state.bestScores[state.activeGame] = state.score;
       }
+      evaluateChallenges();
       saveProgress();
       updateHUD();
     }
 
     function recordStat(key, amount = 1) {
       state.stats[key] = (state.stats[key] || 0) + amount;
-      for (const ch of CHALLENGES) {
-        if (ch.key === key && !claimedChallenges.has(ch.id) && state.stats[key] >= ch.target) {
-          claimedChallenges.add(ch.id);
-          state.totalPoints += ch.reward;
-        }
-      }
+      evaluateChallenges();
       saveProgress();
-      renderChallenges();
-      totalPointsEl.textContent = state.totalPoints;
+      updateHUD();
     }
 
     function renderChallenges() {
       const list = document.getElementById("challenges-list");
+      const counterEl = document.getElementById("challenges-counter");
       list.innerHTML = "";
+      let doneCount = 0;
+
       for (const ch of CHALLENGES) {
-        const val = Math.min(ch.target, state.stats[ch.key] || 0);
+        const rawVal = ch.key === "totalPoints" ? state.totalPoints : (state.stats[ch.key] || 0);
+        const val = Math.min(ch.target, rawVal);
         const pct = Math.round((val / ch.target) * 100);
         const done = claimedChallenges.has(ch.id);
+        if (done) doneCount++;
+
         const li = document.createElement("li");
         li.className = "challenge-item";
         li.innerHTML = `
@@ -554,18 +654,21 @@
             <span>${ch.title} ${done ? "✅" : ""}</span>
             <strong>${val}/${ch.target} (+${ch.reward})</strong>
           </div>
+          <div class="challenge-sub">${ch.desc}</div>
           <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
         `;
         list.appendChild(li);
       }
+      counterEl.textContent = `${doneCount}/${CHALLENGES.length} Done`;
     }
 
     function renderLeaderboard() {
       const list = document.getElementById("leaderboard-list");
       const entries = [
-        { name: "🐍 Snake Best", score: state.bestScores.snake || 0 },
-        { name: "🏗️ Builder Best", score: state.bestScores.builder || 0 },
-        { name: "⚡ Tapper Best", score: state.bestScores.tapper || 0 }
+        { name: "🐍 Snake Galaxy", score: state.bestScores.snake || 0 },
+        { name: "🏗️ Block Builder", score: state.bestScores.builder || 0 },
+        { name: "⚡ Cosmic Tapper", score: state.bestScores.tapper || 0 },
+        { name: "🌌 Meteor Dodge", score: state.bestScores.dodge || 0 }
       ].sort((a, b) => b.score - a.score);
 
       list.innerHTML = entries
@@ -677,9 +780,13 @@
       }
     }
 
+    // ==========================================
+    // ARCADE ENGINE (4 GAMES)
+    // ==========================================
     let loopId = null;
     let lastFrameTime = 0;
 
+    // 1. Snake Galaxy
     const GRID = 21;
     const TILE = canvas.width / GRID;
     let snake = [];
@@ -697,14 +804,19 @@
     }
 
     function spawnStar() {
-      starPos = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
+      let candidate;
+      do {
+        candidate = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
+      } while (snake.some((s) => s.x === candidate.x && s.y === candidate.y));
+      starPos = candidate;
     }
 
     function stepSnake(dt) {
-      const interval = Math.max(75, 165 - (state.level - 1) * 12);
+      const interval = Math.max(70, 160 - (state.level - 1) * 12);
       snakeMoveTimer += dt;
       if (snakeMoveTimer < interval) return;
       snakeMoveTimer = 0;
+
       snakeDir = nextSnakeDir;
       const head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
       if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID) {
@@ -717,6 +829,7 @@
       }
       snake.unshift(head);
       if (head.x === starPos.x && head.y === starPos.y) {
+        state.combo = Math.min(5, state.combo + 1);
         addScore(15);
         recordStat("starsCollected", 1);
         spawnStar();
@@ -728,23 +841,39 @@
     function drawSnake() {
       ctx.fillStyle = "#0b0716";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "rgba(255,255,255,0.03)";
+      ctx.lineWidth = 1;
+      for (let i = 1; i < GRID; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * TILE, 0);
+        ctx.lineTo(i * TILE, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * TILE);
+        ctx.lineTo(canvas.width, i * TILE);
+        ctx.stroke();
+      }
+
       ctx.fillStyle = "#f59e0b";
       ctx.beginPath();
       ctx.arc(starPos.x * TILE + TILE / 2, starPos.y * TILE + TILE / 2, TILE * 0.38, 0, Math.PI * 2);
       ctx.fill();
+
       snake.forEach((seg, idx) => {
-        ctx.fillStyle = idx === 0 ? "#a78bfa" : "#7c3aed";
+        ctx.fillStyle = idx === 0 ? "#c4b5fd" : "#7c3aed";
         ctx.fillRect(seg.x * TILE + 1, seg.y * TILE + 1, TILE - 2, TILE - 2);
       });
     }
 
+    // 2. Block Builder
     let blocks = [];
     let movingBlock = null;
-    let builderSpeed = 140;
+    let builderSpeed = 145;
 
     function initBuilder() {
       blocks = [{ x: 110, y: 370, w: 200, h: 24, color: "#7c3aed" }];
-      builderSpeed = 140;
+      builderSpeed = 145;
       spawnMovingBlock();
     }
 
@@ -776,7 +905,8 @@
         return;
       }
       blocks.push({ x: overlapLeft, y: movingBlock.y, w: overlapWidth, h: movingBlock.h, color: movingBlock.color });
-      builderSpeed = Math.min(340, builderSpeed + 12);
+      builderSpeed = Math.min(350, builderSpeed + 12);
+      state.combo = Math.min(5, state.combo + 1);
       addScore(20);
       recordStat("blocksPlaced", 1);
       spawnMovingBlock();
@@ -807,14 +937,17 @@
       }
     }
 
-    let targetOrb = { x: 210, y: 210, r: 28, life: 1600 };
+    // 3. Cosmic Tapper
+    let targetOrb = { x: 210, y: 210, r: 28, life: 1600, maxLife: 1600 };
 
     function spawnOrb() {
+      const life = Math.max(750, 1650 - state.level * 90);
       targetOrb = {
         x: 55 + Math.random() * (canvas.width - 110),
         y: 55 + Math.random() * (canvas.height - 110),
         r: Math.max(18, 30 - state.level * 1.5),
-        life: Math.max(750, 1650 - state.level * 90)
+        life,
+        maxLife: life
       };
     }
 
@@ -830,38 +963,129 @@
     function drawTapper() {
       ctx.fillStyle = "#0b0716";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const ratio = Math.max(0, targetOrb.life / targetOrb.maxLife);
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
       ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r, 0, Math.PI * 2);
       ctx.fill();
+
       ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r + 6, 0, Math.PI * 2);
+      ctx.arc(targetOrb.x, targetOrb.y, targetOrb.r + 8 * ratio + 2, 0, Math.PI * 2);
       ctx.stroke();
     }
 
+    // 4. Meteor Dodge
+    let ship = { x: 210, y: 372, r: 15 };
+    let meteors = [];
+    let energyCore = { x: 210, y: 120, r: 11 };
+    let meteorSpawnTimer = 0;
+
+    function initDodge() {
+      ship = { x: canvas.width / 2, y: canvas.height - 46, r: 15 };
+      meteors = [];
+      energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: 80, r: 11 };
+      meteorSpawnTimer = 0;
+    }
+
+    function stepDodge(dt) {
+      const moveSpeed = 230;
+      if (dodgeKeys.left) ship.x -= moveSpeed * (dt / 1000);
+      if (dodgeKeys.right) ship.x += moveSpeed * (dt / 1000);
+      ship.x = Math.max(22, Math.min(canvas.width - 22, ship.x));
+
+      meteorSpawnTimer += dt;
+      const spawnEvery = Math.max(380, 920 - state.level * 55);
+      if (meteorSpawnTimer >= spawnEvery) {
+        meteorSpawnTimer = 0;
+        meteors.push({
+          x: 24 + Math.random() * (canvas.width - 48),
+          y: -16,
+          r: 13 + Math.random() * 8,
+          vy: 135 + state.level * 18 + Math.random() * 45
+        });
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.y += m.vy * (dt / 1000);
+        if (Math.hypot(m.x - ship.x, m.y - ship.y) < m.r + ship.r - 2) {
+          endGame("Hit by a space meteor!");
+          return;
+        }
+        if (m.y > canvas.height + 30) {
+          meteors.splice(i, 1);
+        }
+      }
+
+      energyCore.y += 95 * (dt / 1000);
+      if (Math.hypot(energyCore.x - ship.x, energyCore.y - ship.y) < energyCore.r + ship.r + 4) {
+        state.combo = Math.min(5, state.combo + 1);
+        addScore(15);
+        recordStat("coresCollected", 1);
+        energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: -15, r: 11 };
+      } else if (energyCore.y > canvas.height + 20) {
+        energyCore = { x: 45 + Math.random() * (canvas.width - 90), y: -15, r: 11 };
+      }
+    }
+
+    function drawDodge() {
+      ctx.fillStyle = "#0b0716";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Energy Core
+      ctx.fillStyle = "#22d3ee";
+      ctx.beginPath();
+      ctx.arc(energyCore.x, energyCore.y, energyCore.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Meteors
+      ctx.fillStyle = "#ef4444";
+      for (const m of meteors) {
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ship
+      ctx.fillStyle = "#a78bfa";
+      ctx.beginPath();
+      ctx.moveTo(ship.x, ship.y - ship.r);
+      ctx.lineTo(ship.x - ship.r, ship.y + ship.r);
+      ctx.lineTo(ship.x + ship.r, ship.y + ship.r);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const dodgeKeys = { left: false, right: false };
+
     function handleCanvasTap(clientX, clientY) {
       if (!overlayEl.classList.contains("hidden")) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = (clientX - rect.left) * (canvas.width / rect.width);
+      const py = (clientY - rect.top) * (canvas.height / rect.height);
+
       if (state.activeGame === "builder") {
         dropBuilderBlock();
-        return;
-      }
-      if (state.activeGame === "tapper") {
-        const rect = canvas.getBoundingClientRect();
-        const px = (clientX - rect.left) * (canvas.width / rect.width);
-        const py = (clientY - rect.top) * (canvas.height / rect.height);
+      } else if (state.activeGame === "tapper") {
         if (Math.hypot(px - targetOrb.x, py - targetOrb.y) <= targetOrb.r + 12) {
+          state.combo = Math.min(5, state.combo + 1);
           addScore(10);
           recordStat("tapsHit", 1);
           spawnOrb();
         }
+      } else if (state.activeGame === "dodge") {
+        ship.x = Math.max(22, Math.min(canvas.width - 22, px));
       }
     }
 
     function endGame(reason) {
       cancelAnimationFrame(loopId);
       loopId = null;
+      state.combo = 1;
+      updateHUD();
       overlayTitleEl.textContent = "Round Complete";
       overlaySubtitleEl.textContent = `${reason} Score: ${state.score}`;
       overlayEl.classList.remove("hidden");
@@ -872,12 +1096,14 @@
       overlayEl.classList.add("hidden");
       state.score = 0;
       state.level = 1;
+      state.combo = 1;
       recordStat("gamesPlayed", 1);
       updateHUD();
 
       if (state.activeGame === "snake") initSnake();
       if (state.activeGame === "builder") initBuilder();
       if (state.activeGame === "tapper") initTapper();
+      if (state.activeGame === "dodge") initDodge();
 
       lastFrameTime = performance.now();
       function frame(now) {
@@ -893,6 +1119,9 @@
         } else if (state.activeGame === "tapper") {
           stepTapper(dt);
           drawTapper();
+        } else if (state.activeGame === "dodge") {
+          stepDodge(dt);
+          drawDodge();
         }
 
         if (overlayEl.classList.contains("hidden")) {
@@ -910,6 +1139,9 @@
         if (dir === "RIGHT" && snakeDir.x !== -1) nextSnakeDir = { x: 1, y: 0 };
       } else if (state.activeGame === "builder") {
         dropBuilderBlock();
+      } else if (state.activeGame === "dodge") {
+        if (dir === "LEFT") ship.x = Math.max(22, ship.x - 28);
+        if (dir === "RIGHT") ship.x = Math.min(canvas.width - 22, ship.x + 28);
       }
     }
 
@@ -933,9 +1165,20 @@
       }
       if (e.code === "ArrowUp" || e.code === "KeyW") setDirection("UP");
       if (e.code === "ArrowDown" || e.code === "KeyS") setDirection("DOWN");
-      if (e.code === "ArrowLeft" || e.code === "KeyA") setDirection("LEFT");
-      if (e.code === "ArrowRight" || e.code === "KeyD") setDirection("RIGHT");
+      if (e.code === "ArrowLeft" || e.code === "KeyA") {
+        dodgeKeys.left = true;
+        setDirection("LEFT");
+      }
+      if (e.code === "ArrowRight" || e.code === "KeyD") {
+        dodgeKeys.right = true;
+        setDirection("RIGHT");
+      }
       if (e.code === "Space") dropBuilderBlock();
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "ArrowLeft" || e.code === "KeyA") dodgeKeys.left = false;
+      if (e.code === "ArrowRight" || e.code === "KeyD") dodgeKeys.right = false;
     });
 
     canvas.addEventListener("pointerdown", (e) => handleCanvasTap(e.clientX, e.clientY));
@@ -943,6 +1186,18 @@
     overlayBtnEl.addEventListener("click", startGame);
     authBtnEl.addEventListener("click", authenticatePi);
     buyBoostBtnEl.addEventListener("click", startBoostPayment);
+
+    document.getElementById("reset-progress-btn").addEventListener("click", () => {
+      localStorage.removeItem("gsg_points");
+      localStorage.removeItem("gsg_best");
+      localStorage.removeItem("gsg_stats");
+      localStorage.removeItem("gsg_claimed");
+      state.totalPoints = 0;
+      state.bestScores = { ...DEFAULT_BEST };
+      state.stats = { ...DEFAULT_STATS };
+      claimedChallenges.clear();
+      startGame();
+    });
 
     initPiSDK();
     updateHUD();
