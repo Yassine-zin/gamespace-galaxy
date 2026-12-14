@@ -8,9 +8,5 @@
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/(.*)", "dest": "/$1" }
-  ],
-  "env": {
-    "PI_API_KEY": "@pi-api-key"
-  }
+  ]
 }
-
