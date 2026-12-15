@@ -522,11 +522,13 @@
   </div>
 
   <script>
+    const BACKEND_BASE_URL = "https://gamespace-galaxy.vercel.app";
+
     const CONFIG = {
       sandbox: true,
       backendApprovalEnabled: true,
-      approveEndpoint: "/api/approve",
-      completeEndpoint: "/api/complete",
+      approveEndpoint: `${BACKEND_BASE_URL}/api/approve`,
+      completeEndpoint: `${BACKEND_BASE_URL}/api/complete`,
       boostPricePi: 0.01,
       boostDurationMs: 60000
     };
