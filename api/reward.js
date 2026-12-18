@@ -1,4 +1,10 @@
-import PiNetwork from "pi-backend";
+import piBackend from "pi-backend";
+
+const PiNetwork =
+  piBackend.default?.PiNetwork ||
+  piBackend.PiNetwork ||
+  piBackend.default ||
+  piBackend;
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -28,7 +34,9 @@ export default async function handler(req, res) {
     const apiKey = process.env.PI_API_KEY;
     const seed = process.env.PI_WALLET_PRIVATE_SEED;
     if (!apiKey || !seed) {
-      return res.status(500).json({ error: "Missing PI_API_KEY or PI_WALLET_PRIVATE_SEED" });
+      return res.status(500).json({
+        error: "Missing PI_API_KEY or PI_WALLET_PRIVATE_SEED"
+      });
     }
 
     const pi = new PiNetwork(apiKey, seed);
@@ -43,7 +51,12 @@ export default async function handler(req, res) {
     const txid = await pi.submitPayment(paymentId);
     const payment = await pi.completePayment(paymentId, txid);
 
-    return res.status(200).json({ success: true, paymentId, txid, payment });
+    return res.status(200).json({
+      success: true,
+      paymentId,
+      txid,
+      payment
+    });
   } catch (err) {
     return res.status(500).json({
       error: "Reward failed",
