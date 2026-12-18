@@ -128,7 +128,7 @@ canvas{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1/1;tou
 <p>Safe payment flow: prevents stuck windows and expired approvals.</p>
 <div class="payment-actions">
 <button id="buy-boost-btn" class="btn btn-accent">Unlock 2x Score Boost (0.01 π)</button>
-<button id="claim-reward-btn" class="btn btn-primary">Claim 0.01 Test Pi</button>
+<button id="claim-reward-btn" class="btn btn-primary">Claim 0.001 Daily Pi</button>
 <span id="boost-status" class="status-tag">Boost: Inactive</span>
 </div>
 <div id="payment-log" class="payment-log">Status: Idle</div>
@@ -361,7 +361,7 @@ if(!window.Pi){setPaymentLog("Open inside Pi Browser to claim Test Pi.","warn");
 state.rewardBusy=true;
 claimRewardBtnEl.disabled=true;
 claimRewardBtnEl.textContent="Sending...";
-setPaymentLog("Sending 0.01 Test Pi reward...","");
+setPaymentLog("Sending 0.001 Test Pi daily reward...","");
 try{
 const auth=await authenticatePi();
 if(!auth||!auth.accessToken)throw new Error("Pi authentication failed");
@@ -371,13 +371,20 @@ headers:{"Content-Type":"application/json","Authorization":`Bearer ${auth.access
 body:JSON.stringify({})
 });
 const data=await res.json().catch(()=>({}));
-if(!res.ok)throw new Error(data.message||data.error||`HTTP ${res.status}`);
-claimRewardBtnEl.textContent="Reward sent";
-setPaymentLog(`Reward sent successfully. TXID: ${data.txid}`,"ok");
+if(!res.ok)throw new Error(data.error||data.message||`HTTP ${res.status}`);
+claimRewardBtnEl.textContent="Reward sent ✓";
+setPaymentLog(`Daily reward sent: 0.001 π. TXID: ${data.txid}`,"ok");
 }catch(err){
+const msg=err?.message||"Failed";
+if(msg.includes("Already claimed")){
+claimRewardBtnEl.disabled=true;
+claimRewardBtnEl.textContent="Already claimed";
+setPaymentLog(msg,"warn");
+}else{
 claimRewardBtnEl.disabled=false;
-claimRewardBtnEl.textContent="Claim 0.01 Test Pi";
-setPaymentLog(`Reward error: ${err?.message||"Failed"}`,"err");
+claimRewardBtnEl.textContent="Claim 0.001 Daily Pi";
+setPaymentLog(`Reward error: ${msg}`,"err");
+}
 }finally{state.rewardBusy=false}
 }
 let loopId=null;
