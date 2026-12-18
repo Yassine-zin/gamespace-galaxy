@@ -127,8 +127,8 @@ canvas{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1/1;tou
 <h3>Pi Testnet Arcade Pass / Boost</h3>
 <p>Safe payment flow: prevents stuck windows and expired approvals.</p>
 <div class="payment-actions">
-<button id="buy-boost-btn" class="btn btn-accent">Unlock 2x Score Boost (0.01 π)</button>
-<button id="claim-reward-btn" class="btn btn-primary">Claim 0.001 Daily Pi</button>
+<button id="buy-boost-btn" class="btn btn-accent">Unlock 2x Score Boost (0.00001 π)</button>
+<button id="claim-reward-btn" class="btn btn-primary">Claim +100 Daily Points</button>
 <span id="boost-status" class="status-tag">Boost: Inactive</span>
 </div>
 <div id="payment-log" class="payment-log">Status: Idle</div>
@@ -160,7 +160,7 @@ canvas{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:1/1;tou
 </div>
 <script>
 const BACKEND_BASE_URL="https://gamespace-galaxy.vercel.app";
-const CONFIG={sandbox:true,backendApprovalEnabled:true,approveEndpoint:`${BACKEND_BASE_URL}/api/approve`,completeEndpoint:`${BACKEND_BASE_URL}/api/complete`,rewardEndpoint:`${BACKEND_BASE_URL}/api/reward`,boostPricePi:0.01,boostDurationMs:60000};
+const CONFIG={sandbox:true,backendApprovalEnabled:true,approveEndpoint:`${BACKEND_BASE_URL}/api/approve`,completeEndpoint:`${BACKEND_BASE_URL}/api/complete`,rewardEndpoint:`${BACKEND_BASE_URL}/api/reward`,boostPricePi:0.00001,boostDurationMs:60000};
 const GAMES=["snake","builder","tapper","dodge","warframe","subway","tetris","flappy","minesweeper","tictactoe","pong","memory","shooter"];
 const GAME_LABELS={snake:"🐍 Snake Galaxy",builder:"🏗️ Block Builder",tapper:"⚡ Cosmic Tapper",dodge:"🌌 Meteor Dodge",warframe:"🚀 Warframe Arena",subway:"🚇 Subway Runner",tetris:"🧱 Tetris Grid",flappy:"🐦 Flappy Orbit",minesweeper:"💣 Minesweeper",tictactoe:"⭕ Tic-Tac-Toe",pong:"🏓 Space Pong",memory:"🃏 Galaxy Memory",shooter:"🎯 Orbit Shooter"};
 const DEFAULT_BEST=Object.fromEntries(GAMES.map(g=>[g,0]));
@@ -355,37 +355,22 @@ buyBoostBtnEl.disabled=false;
 updateBoostUI();
 }
 }
-async function claimTestReward(){
-if(state.rewardBusy)return;
-if(!window.Pi){setPaymentLog("Open inside Pi Browser to claim Test Pi.","warn");return}
-state.rewardBusy=true;
+function claimTestReward(){
+const today=new Date().toDateString();
+if(localStorage.getItem("gsg_daily_claim")===today){
 claimRewardBtnEl.disabled=true;
-claimRewardBtnEl.textContent="Sending...";
-setPaymentLog("Sending 0.001 Test Pi daily reward...","");
-try{
-const auth=await authenticatePi();
-if(!auth||!auth.accessToken)throw new Error("Pi authentication failed");
-const res=await fetch(CONFIG.rewardEndpoint,{
-method:"POST",
-headers:{"Content-Type":"application/json","Authorization":`Bearer ${auth.accessToken}`},
-body:JSON.stringify({})
-});
-const data=await res.json().catch(()=>({}));
-if(!res.ok)throw new Error(data.error||data.message||`HTTP ${res.status}`);
-claimRewardBtnEl.textContent="Reward sent ✓";
-setPaymentLog(`Daily reward sent: 0.001 π. TXID: ${data.txid}`,"ok");
-}catch(err){
-const msg=err?.message||"Failed";
-if(msg.includes("Already claimed")){
-claimRewardBtnEl.disabled=true;
-claimRewardBtnEl.textContent="Already claimed";
-setPaymentLog(msg,"warn");
-}else{
-claimRewardBtnEl.disabled=false;
-claimRewardBtnEl.textContent="Claim 0.001 Daily Pi";
-setPaymentLog(`Reward error: ${msg}`,"err");
+claimRewardBtnEl.textContent="Already claimed today";
+setPaymentLog("Daily points already claimed. Come back tomorrow.","warn");
+return;
 }
-}finally{state.rewardBusy=false}
+localStorage.setItem("gsg_daily_claim",today);
+state.totalPoints+=100;
+evaluateChallenges();
+saveProgress();
+updateHUD();
+claimRewardBtnEl.disabled=true;
+claimRewardBtnEl.textContent="Claimed +100 ✓";
+setPaymentLog("Daily reward: +100 points added.","ok");
 }
 let loopId=null;
 let lastFrameTime=0;
