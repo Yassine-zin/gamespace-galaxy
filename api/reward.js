@@ -31,36 +31,53 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: "Invalid Pi user", details: me });
     }
 
-    const apiKey = process.env.PI_API_KEY;
-    const seed = process.env.PI_WALLET_PRIVATE_SEED;
+    const apiKey = (process.env.PI_API_KEY || "").trim();
+    const seed = (process.env.PI_WALLET_PRIVATE_SEED || "").trim();
     if (!apiKey || !seed) {
       return res.status(500).json({
         error: "Missing PI_API_KEY or PI_WALLET_PRIVATE_SEED"
       });
     }
 
-    const pi = new PiNetwork(apiKey, seed);
-
-    const paymentId = await pi.createPayment({
-      amount: 0.01,
-      memo: "GameSpace Galaxy test reward",
-      metadata: { type: "test_reward" },
-      uid: me.uid
+    const createRes = await fetch("https://api.minepi.com/v2/payments", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Key ${apiKey}`
+      },
+      body: JSON.stringify({
+        payment: {
+          amount: 0.01,
+          memo: "GameSpace Galaxy test reward",
+          metadata: { type: "test_reward" },
+          uid: me.uid
+        }
+      })
     });
+    const created = await createRes.json().catch(() => ({}));
+    if (!createRes.ok || !created.identifier) {
+      return res.status(createRes.status || 500).json({
+        error: "Create payment failed",
+        message: JSON.stringify(created)
+      });
+    }
 
-    const txid = await pi.submitPayment(paymentId);
-    const payment = await pi.completePayment(paymentId, txid);
+    const pi = new PiNetwork(apiKey, seed);
+    const txid = await pi.submitPayment(created.identifier);
+    const payment = await pi.completePayment(created.identifier, txid);
 
     return res.status(200).json({
       success: true,
-      paymentId,
+      paymentId: created.identifier,
       txid,
       payment
     });
   } catch (err) {
     return res.status(500).json({
       error: "Reward failed",
-      message: err?.message || "Unknown error"
+      message: err?.response?.data
+        ? JSON.stringify(err.response.data)
+        : err?.message || "Unknown error"
     });
   }
 }
