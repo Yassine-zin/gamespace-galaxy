@@ -299,7 +299,7 @@ return null;
 }
 try{
 authBtnEl.disabled=true;
-const auth=await window.Pi.authenticate(["username","payments"],()=>{});
+const auth=await window.Pi.authenticate(["username","payments","wallet_address"],()=>{});
 state.user=auth.user;
 authBtnEl.textContent=auth.user?.username||"Pi Connected";
 setPaymentLog(`Connected as ${auth.user?.username||"Pi Pioneer"}.`,"ok");
