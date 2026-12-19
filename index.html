@@ -323,36 +323,55 @@ if(state.paymentBusy)return;
 if(!window.Pi){setPaymentLog("Pi SDK unavailable here. Open inside Pi Browser to test Pi payments.","warn");return}
 state.paymentBusy=true;
 buyBoostBtnEl.disabled=true;
+buyBoostBtnEl.textContent="Processing...";
+const unlock=()=>{
+state.paymentBusy=false;
+buyBoostBtnEl.disabled=false;
+buyBoostBtnEl.textContent="Unlock 2x Score Boost (0.00001 π)";
+updateBoostUI();
+};
 setPaymentLog("Creating Pi payment request...","");
 try{
-if(!state.user)await authenticatePi();
-await window.Pi.createPayment(
+if(!state.user){
+const auth=await authenticatePi();
+if(!auth){unlock();return}
+}
+window.Pi.createPayment(
 {amount:CONFIG.boostPricePi,memo:"GameSpace Galaxy 2x Score Boost (60s)",metadata:{item:"score_boost_2x",game:state.activeGame}},
 {
 onReadyForServerApproval:async(paymentId)=>{
+try{
 setPaymentLog(`Approving payment (${paymentId})...`,"");
 await postJsonWithTimeout(CONFIG.approveEndpoint,{paymentId});
+}catch(err){
+setPaymentLog(`Approval failed: ${err?.message||"Server error"}. Try again.`,"err");
+unlock();
+}
 },
 onReadyForServerCompletion:async(paymentId,txid)=>{
+try{
 setPaymentLog(`Completing payment (${paymentId})...`,"");
 await postJsonWithTimeout(CONFIG.completeEndpoint,{paymentId,txid});
 state.boostUntil=Date.now()+CONFIG.boostDurationMs;
-updateBoostUI();
 setPaymentLog("Payment completed! 2x Score Boost active for 60s.","ok");
+}catch(err){
+setPaymentLog(`Completion failed: ${err?.message||"Server error"}.`,"err");
+}finally{unlock()}
 },
-onCancel:(paymentId)=>setPaymentLog(`Payment cancelled (${paymentId}).`,"warn"),
+onCancel:(paymentId)=>{
+setPaymentLog(`Payment cancelled (${paymentId}).`,"warn");
+unlock();
+},
 onError:(error,payment)=>{
 const msg=payment?`Payment error (${payment.identifier||"id"}): `:"Payment error: ";
 setPaymentLog(msg+(error?.message||"Approval expired or failed."),"err");
+unlock();
 }
 }
 );
 }catch(err){
-setPaymentLog(`Could not complete payment: ${err?.message||"Request expired/failed"}.`,"err");
-}finally{
-state.paymentBusy=false;
-buyBoostBtnEl.disabled=false;
-updateBoostUI();
+setPaymentLog(`Could not start payment: ${err?.message||"Failed"}.`,"err");
+unlock();
 }
 }
 function claimTestReward(){
