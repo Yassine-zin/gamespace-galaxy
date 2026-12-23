@@ -165,7 +165,7 @@ const GAMES=["snake","builder","tapper","dodge","warframe","subway","tetris","fl
 const GAME_LABELS={snake:"🐍 Snake Galaxy",builder:"🏗️ Block Builder",tapper:"⚡ Cosmic Tapper",dodge:"🌌 Meteor Dodge",warframe:"🚀 Warframe Arena",subway:"🚇 Subway Runner",tetris:"🧱 Tetris Grid",flappy:"🐦 Flappy Orbit",minesweeper:"💣 Minesweeper",tictactoe:"⭕ Tic-Tac-Toe",pong:"🏓 Space Pong",memory:"🃏 Galaxy Memory",shooter:"🎯 Orbit Shooter"};
 const DEFAULT_BEST=Object.fromEntries(GAMES.map(g=>[g,0]));
 const DEFAULT_STATS={gamesPlayed:0,starsCollected:0,blocksPlaced:0,tapsHit:0,coresCollected:0,enemiesDefeated:0,linesCleared:0,tttWins:0,memoryMatches:0,targetsShot:0};
-const state={user:null,activeGame:"snake",score:0,level:1,combo:1,totalPoints:Number(localStorage.getItem("gsg_points_v4")||0),bestScores:{...DEFAULT_BEST,...JSON.parse(localStorage.getItem("gsg_best_v4")||"{}")},boostUntil:0,paymentBusy:false,rewardBusy:false,stats:{...DEFAULT_STATS,...JSON.parse(localStorage.getItem("gsg_stats_v4")||"{}")}};
+const state={user:null,accessToken:null,activeGame:"snake",score:0,level:1,combo:1,totalPoints:Number(localStorage.getItem("gsg_points_v4")||0),bestScores:{...DEFAULT_BEST,...JSON.parse(localStorage.getItem("gsg_best_v4")||"{}")},boostUntil:0,paymentBusy:false,rewardBusy:false,stats:{...DEFAULT_STATS,...JSON.parse(localStorage.getItem("gsg_stats_v4")||"{}")}};
 const CHALLENGES=[
 {id:"play5",title:"Play 5 game rounds",desc:"Explore multiple games in the lobby",key:"gamesPlayed",target:5,reward:60},
 {id:"stars10",title:"Collect 10 stars in Snake",desc:"Eat golden stars without crashing",key:"starsCollected",target:10,reward:75},
@@ -301,6 +301,7 @@ try{
 authBtnEl.disabled=true;
 const auth=await window.Pi.authenticate(["username","payments","wallet_address"],()=>{});
 state.user=auth.user;
+state.accessToken=auth.accessToken;
 authBtnEl.textContent=auth.user?.username||"Pi Connected";
 setPaymentLog(`Connected as ${auth.user?.username||"Pi Pioneer"}.`,"ok");
 return auth;
@@ -374,22 +375,46 @@ setPaymentLog(`Could not start payment: ${err?.message||"Failed"}.`,"err");
 unlock();
 }
 }
-function claimTestReward(){
-const today=new Date().toDateString();
-if(localStorage.getItem("gsg_daily_claim")===today){
-claimRewardBtnEl.disabled=true;
-claimRewardBtnEl.textContent="Already claimed today";
-setPaymentLog("Daily points already claimed. Come back tomorrow.","warn");
-return;
-}
-localStorage.setItem("gsg_daily_claim",today);
-state.totalPoints+=100;
-evaluateChallenges();
-saveProgress();
-updateHUD();
-claimRewardBtnEl.disabled=true;
-claimRewardBtnEl.textContent="Claimed +100 ✓";
-setPaymentLog("Daily reward: +100 points added.","ok");
+async function claimTestReward(){
+ if(state.rewardBusy) return;
+ if(!window.Pi){ setPaymentLog("Open inside Pi Browser to claim Pi reward.","warn"); return; }
+ const today = new Date().toDateString();
+ if(localStorage.getItem("gsg_daily_claim")===today){
+ claimRewardBtnEl.disabled=true;
+ claimRewardBtnEl.textContent="Already claimed today";
+ setPaymentLog("Daily reward already claimed.","warn");
+ return;
+ }
+ try{
+ if(!state.user || !state.accessToken){
+ const auth = await authenticatePi();
+ if(!auth) return;
+ }
+ state.rewardBusy = true;
+ claimRewardBtnEl.disabled = true;
+ claimRewardBtnEl.textContent = "Claiming Pi...";
+ setPaymentLog("Sending App-to-User Pi reward...","");
+ const res = await fetch(CONFIG.rewardEndpoint, {
+ method: "POST",
+ headers: {
+ "Content-Type": "application/json",
+ "Authorization": `Bearer ${state.accessToken}`
+ },
+ body: JSON.stringify({})
+ });
+ const data = await res.json().catch(()=>({}));
+ if(!res.ok) throw new Error(data.error || `HTTP ${res.status} ${data.message||""}`);
+ localStorage.setItem("gsg_daily_claim", today);
+ state.totalPoints += 100;
+ evaluateChallenges();
+ saveProgress(); updateHUD();
+ claimRewardBtnEl.textContent = "Claimed +100 + 0.001 Pi ✓";
+ setPaymentLog(`Reward sent! +100 points + 0.001 Test Pi. Tx: ${data.txid||""}`,"ok");
+ }catch(err){
+ setPaymentLog("Claim failed: "+(err?.message||"Server error"),"err");
+ claimRewardBtnEl.disabled = false;
+ claimRewardBtnEl.textContent = "Claim +100 Daily Points + Pi";
+ }finally{ state.rewardBusy = false; }
 }
 let loopId=null;
 let lastFrameTime=0;
